@@ -23,7 +23,7 @@
     "unslop"
   ],
   "displayName": "Unslop Apps",
-  "logo": "plugins/unslop-apps/.claude-plugin/icon.png",
+  "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Make my app look less AI-generated",
     "Audit this app's main screen for signs of slop",

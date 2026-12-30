@@ -1,6 +1,6 @@
 // Uses every SwiftUI and UIKit name the Apple guide recommends, so that the compiler can say
 // whether each one is real and takes the arguments the guide gives it. It is never run.
-// Usage: see .github/workflows/check.yml
+// Usage: see .github/workflows/check-apple.yml
 import CoreMotion
 import RealityKit
 import SwiftUI

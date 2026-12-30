@@ -26,12 +26,20 @@ the apps you choose. This is its first version, and the app today.
 The skill did the redesign in between, and the bird came later.
 [See what each step changed](https://github.com/AnimeshDali/unslop-apps/tree/main/examples/danfe-watch).
 
-## Use
+## Install
 
-Open your app's project and ask in your own words, like "make this app look less AI-generated".
+In Claude Code:
+
+```text
+/plugin install unslop-apps --marketplace AnimeshDali/unslop-apps
+```
 
 It also works in Codex and Google Antigravity. The
 [project page](https://github.com/AnimeshDali/unslop-apps#install) says how to install it there.
+
+## Use
+
+Open your app's project and ask in your own words, like "make this app look less AI-generated".
 
 It shows you the audit and the direction, and waits for your answer before it edits anything.
 

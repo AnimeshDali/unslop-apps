@@ -1,0 +1,43 @@
+# Checks that the Apple guide names real SwiftUI features and simulator commands. It needs a Mac, which
+# GitHub is sometimes short of, so it runs only when the guide or the test changes, or by hand.
+name: Check the Apple guide
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/apple/**'
+      - 'plugins/unslop-apps/skills/unslop-apps/references/apple/**'
+      - 'plugins/unslop-apps/skills/unslop-apps/references/effects.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apple:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compile the Apple guide's names
+        run: |
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
+            -target arm64-apple-ios17.0-simulator tests/apple/Snippets.swift
+      - name: Run the guide's simulator commands
+        run: |
+          id=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id"
+          xcrun simctl ui booted appearance dark
+          xcrun simctl ui booted content_size accessibility-extra-extra-extra-large
+          xcrun simctl ui booted increase_contrast enabled
+          xcrun simctl status_bar booted override --time 9:41
+          xcrun simctl io booted screenshot screen.png
+          xcrun simctl ui booted appearance light
+          xcrun simctl ui booted content_size large
+          xcrun simctl ui booted increase_contrast disabled
+          xcrun simctl status_bar booted clear
+          ls -l screen.png
