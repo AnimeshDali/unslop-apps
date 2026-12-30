@@ -39,7 +39,11 @@ It also works in Codex and Google Antigravity. The
 
 ## Use
 
-Open your app's project and ask in your own words, like "make this app look less AI-generated".
+Open your app's project and ask in your own words. For example:
+
+- "Make this app look less AI-generated."
+- "Check the main screen for signs of slop, but don't change anything yet."
+- "Redesign the settings screen so it matches the rest of the app."
 
 It shows you the audit and the direction, and waits for your answer before it edits anything.
 
