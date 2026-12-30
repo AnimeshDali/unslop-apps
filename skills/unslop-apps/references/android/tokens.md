@@ -115,4 +115,4 @@ Two buttons that add and subtract are almost never the answer.
 
 Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
 ([@heydamir](https://x.com/heydamir)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Android version by Animesh Dali, under the same licence. Keep both credits in copies and adaptations.
+App version by Animesh Dali, under the same licence. Keep both credits in copies and adaptations.

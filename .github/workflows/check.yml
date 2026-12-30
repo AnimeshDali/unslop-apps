@@ -1,0 +1,67 @@
+# Checks that the skill installs in Codex and Antigravity, and that the Apple guide names real
+# SwiftUI features and simulator commands.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the plugin in Codex
+        run: |
+          npm install --global @openai/codex
+          codex plugin marketplace add "$PWD"
+          codex plugin add unslop-apps@unslop-apps-marketplace
+          find ~/.codex/plugins/cache -path '*unslop-apps/SKILL.md' | grep .
+
+  antigravity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and install the plugin in Antigravity
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          export PATH="$HOME/.local/bin:$PATH"
+          agy --version
+          agy plugin validate .
+          agy plugin install .
+          agy plugin list
+          find ~/.gemini -path '*unslop-apps/SKILL.md' | grep .
+
+  apple:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the Apple guide's names
+        run: |
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
+            -target arm64-apple-ios17.0-simulator tests/apple/Snippets.swift
+      - name: Run the guide's simulator commands
+        run: |
+          id=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id"
+          xcrun simctl ui booted appearance dark
+          xcrun simctl ui booted content_size accessibility-extra-extra-extra-large
+          xcrun simctl ui booted increase_contrast enabled
+          xcrun simctl status_bar booted override --time 9:41
+          xcrun simctl io booted screenshot screen.png
+          xcrun simctl ui booted appearance light
+          xcrun simctl ui booted content_size large
+          xcrun simctl ui booted increase_contrast disabled
+          xcrun simctl status_bar booted clear
+          ls -l screen.png

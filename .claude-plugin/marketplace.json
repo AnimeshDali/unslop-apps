@@ -1,14 +1,14 @@
 {
   "name": "unslop-apps-marketplace",
-  "description": "Unslop Apps, an Android version of Damir Sokolovsky's unslop",
+  "description": "Unslop Apps, a version of Damir Sokolovsky's unslop for iPhone and Android apps",
   "owner": {
-    "name": "AnimeshDali"
+    "name": "Animesh Dali"
   },
   "plugins": [
     {
       "name": "unslop-apps",
       "source": "./",
-      "description": "Turns a generated-looking Android app into a designed one, in Jetpack Compose or Views"
+      "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated"
     }
   ]
 }

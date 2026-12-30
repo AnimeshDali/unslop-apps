@@ -1,13 +1,28 @@
 {
   "name": "unslop-apps",
-  "displayName": "Unslop Apps",
-  "version": "1.0.0",
-  "description": "Turns a generated-looking Android app into a designed one: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes, in Jetpack Compose or Views.",
+  "version": "1.1.0",
+  "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
   "author": {
-    "name": "AnimeshDali"
+    "name": "Animesh Dali",
+    "url": "https://github.com/AnimeshDali"
   },
   "homepage": "https://github.com/AnimeshDali/unslop-apps",
   "repository": "https://github.com/AnimeshDali/unslop-apps",
   "license": "CC-BY-4.0",
-  "keywords": ["android", "jetpack-compose", "design", "ui", "material-3", "unslop"]
+  "keywords": [
+    "ios",
+    "android",
+    "swiftui",
+    "jetpack-compose",
+    "mobile",
+    "app-design",
+    "ui",
+    "ai-generated",
+    "vibecoded",
+    "unslop"
+  ],
+  "displayName": "Unslop Apps",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/AnimeshDali/unslop-apps#readme",
+  "supportUrl": "https://github.com/AnimeshDali/unslop-apps/issues"
 }

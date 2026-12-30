@@ -1,0 +1,20 @@
+{
+  "name": "unslop-apps-marketplace",
+  "interface": {
+    "displayName": "Unslop Apps"
+  },
+  "plugins": [
+    {
+      "name": "unslop-apps",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
