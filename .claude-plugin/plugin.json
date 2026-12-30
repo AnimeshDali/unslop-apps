@@ -1,0 +1,13 @@
+{
+  "name": "unslop-apps",
+  "displayName": "Unslop Apps",
+  "version": "1.0.0",
+  "description": "Turns a generated-looking Android app into a designed one: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes, in Jetpack Compose or Views.",
+  "author": {
+    "name": "AnimeshDali"
+  },
+  "homepage": "https://github.com/AnimeshDali/unslop-apps",
+  "repository": "https://github.com/AnimeshDali/unslop-apps",
+  "license": "CC-BY-4.0",
+  "keywords": ["android", "jetpack-compose", "design", "ui", "material-3", "unslop"]
+}
