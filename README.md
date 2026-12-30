@@ -2,12 +2,13 @@
 
 ## About
 
-Unslop Apps is a plugin for [Claude Code](https://code.claude.com) that turns a generated-looking
-Android app into a designed one. It lists what makes the screen look generated, sets a direction
-taken from what the app does, and then fixes the screen in nine passes. It works in Jetpack Compose
-and in XML Views, on phones and tablets. It covers Android only.
+Unslop Apps makes an iPhone, iPad or Android app look designed instead of AI-generated. It lists what
+gives the screen away, sets a direction taken from what the app does, and then fixes the screen in
+nine passes. It works with SwiftUI, UIKit, Jetpack Compose and Android Views, inside
+[Claude Code](https://code.claude.com), [Codex](https://developers.openai.com/codex) and
+[Google Antigravity](https://antigravity.google).
 
-It is an Android version of [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
+It is a version for apps of [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
 ([@heydamir](https://x.com/heydamir)), which does the same for websites.
 
 **Built by Animesh Dali**
@@ -27,28 +28,41 @@ The skill did the redesign in between, and the bird came later.
 
 ## Install
 
-In a terminal:
+**Claude Code**
 
 ```bash
 claude plugin install unslop-apps --marketplace AnimeshDali/unslop-apps
 ```
 
-On an older Claude Code without `--marketplace`:
+On an older version without `--marketplace`, run
+`claude plugin marketplace add AnimeshDali/unslop-apps` first, then
+`claude plugin install unslop-apps@unslop-apps-marketplace`.
+
+**Codex**
 
 ```bash
-claude plugin marketplace add AnimeshDali/unslop-apps
-claude plugin install unslop-apps@unslop-apps-marketplace
+codex plugin marketplace add AnimeshDali/unslop-apps
+codex plugin add unslop-apps@unslop-apps-marketplace
 ```
 
-Then start a new session, or run `/reload-plugins` in an open one.
+**Google Antigravity**
+
+```bash
+agy plugin install https://github.com/AnimeshDali/unslop-apps
+```
+
+Then start a new session.
 
 ## Use
 
-Open your app's project and ask in your own words, or type the command:
+Open your app's project and ask in your own words, like "make this app look less AI-generated". Or
+call it by name:
 
-```text
-/unslop-apps:unslop-apps the settings screen
-```
+| In | Type |
+|---|---|
+| Claude Code | `/unslop-apps:unslop-apps the settings screen` |
+| Codex | `$unslop-apps the settings screen` |
+| Antigravity | `/unslop-apps the settings screen` |
 
 It shows you the audit and the direction, and waits for your answer before it edits anything.
 
@@ -59,7 +73,11 @@ It shows you the audit and the direction, and waits for your answer before it ed
 - **Check.** Light and dark, small and large screens, the largest font size, contrast, touch targets,
   and animations turned off.
 
-It changes how the app looks, not what it does.
+It changes how the app looks, not what it does. The plugin is written instructions only. It has no
+scripts, hooks or servers of its own, and it sends nothing anywhere.
+
+An app on both platforms gets one direction, with each platform's own controls. Danfe Watch is an
+Android app, and there is no iPhone example here yet. Mac, Watch and TV apps are not covered.
 
 ## License
 
@@ -68,7 +86,8 @@ commercially, if you credit Damir Sokolovsky for unslop and Animesh Dali for thi
 
 What is different from the original:
 
-- Every value and method is now Android's: `dp` and `sp`, Material 3 roles, touch targets, insets,
-  dynamic color and launcher icons.
-- There is a guide to seeing an Android screen without a phone, using screenshot tests.
+- Every value and method is now the phone's own: Material 3 on Android, and Apple's
+  [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) on iPhone
+  and iPad.
+- There are guides to seeing an app's screen, using screenshot tests or a simulator.
 - The working rules and the effects library are new.

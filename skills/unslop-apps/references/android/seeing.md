@@ -1,4 +1,4 @@
-# Seeing the screen
+# Seeing the screen on Android
 
 The original unslop opens the page in a browser and screenshots it. Android has no
 equivalent, and this is the hardest part of the job. Work down this list and stop at the
