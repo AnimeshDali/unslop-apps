@@ -1,4 +1,3 @@
 interface:
   display_name: "Unslop Apps"
   short_description: "Make an iPhone or Android app look designed, not AI-generated"
-  default_prompt: "Use $unslop-apps to audit this app's main screen and propose a direction."

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "unslop-apps",
-      "source": "./",
+      "source": "./plugins/unslop-apps",
       "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated"
     }
   ]

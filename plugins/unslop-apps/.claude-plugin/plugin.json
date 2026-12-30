@@ -1,6 +1,6 @@
 {
   "name": "unslop-apps",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
   "author": {
     "name": "Animesh Dali",
@@ -22,7 +22,7 @@
     "unslop"
   ],
   "displayName": "Unslop Apps",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/AnimeshDali/unslop-apps#readme",
   "supportUrl": "https://github.com/AnimeshDali/unslop-apps/issues"
 }

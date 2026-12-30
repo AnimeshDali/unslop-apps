@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "unslop-apps",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
   "author": {
     "name": "Animesh Dali",
@@ -23,10 +23,13 @@
     "unslop"
   ],
   "displayName": "Unslop Apps",
-  "logo": "assets/icon.png",
+  "logo": "plugins/unslop-apps/.claude-plugin/icon.png",
   "suggestedPrompts": [
     "Make my app look less AI-generated",
     "Audit this app's main screen for signs of slop",
     "Unslop the settings screen"
+  ],
+  "skills": [
+    "plugins/unslop-apps/skills"
   ]
 }

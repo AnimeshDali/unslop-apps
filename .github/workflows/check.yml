@@ -4,7 +4,7 @@ name: Check
 
 on:
   push:
-    branches: [main]
+    branches: [main, plugin-folder]
   pull_request:
   workflow_dispatch:
 

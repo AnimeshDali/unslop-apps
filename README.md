@@ -20,8 +20,8 @@ the apps you choose. This is its first version, and the app today.
 
 | Before | After |
 |---|---|
-| ![The first version: grey cards stacked on Material's stock purple theme](examples/danfe-watch/pictures/before-screen.png) | ![Danfe Watch today: a danphe on a post above the time left, and a large Lock button](examples/danfe-watch/pictures/after-screen.png) |
-| ![The first blocking screen: plain text and a grey button](examples/danfe-watch/pictures/before-blocked.png) | ![The blocking screen today: the danphe staring, above the same message](examples/danfe-watch/pictures/after-blocked.png) |
+| ![The first version: grey cards stacked on Material's stock purple theme](plugins/unslop-apps/pictures/before-screen.png) | ![Danfe Watch today: a danphe on a post above the time left, and a large Lock button](plugins/unslop-apps/pictures/after-screen.png) |
+| ![The first blocking screen: plain text and a grey button](plugins/unslop-apps/pictures/before-blocked.png) | ![The blocking screen today: the danphe staring, above the same message](plugins/unslop-apps/pictures/after-blocked.png) |
 
 The skill did the redesign in between, and the bird came later.
 [See what each step changed](examples/danfe-watch).
@@ -73,7 +73,7 @@ It shows you the audit and the direction, and waits for your answer before it ed
 - **Check.** Light and dark, small and large screens, the largest font size, contrast, touch targets,
   and animations turned off.
 
-It changes how the app looks, not what it does. The plugin is written instructions only. It has no
+It changes how the app looks, not what it does. The [plugin](plugins/unslop-apps) is written instructions only. It has no
 scripts, hooks or servers of its own, and it sends nothing anywhere.
 
 An app on both platforms gets one direction, with each platform's own controls. Danfe Watch is an

@@ -5,8 +5,8 @@ runs out. It began as App Budget, a working app with no design.
 
 | 0.1.0, before | 0.3.0, after the skill | 0.9.0, today |
 |---|---|---|
-| ![](pictures/before-screen.png) | ![](pictures/skill-screen.png) | ![](pictures/after-screen.png) |
-| ![](pictures/before-blocked.png) | ![](pictures/skill-blocked.png) | ![](pictures/after-blocked.png) |
+| ![](../../plugins/unslop-apps/pictures/before-screen.png) | ![](pictures/skill-screen.png) | ![](../../plugins/unslop-apps/pictures/after-screen.png) |
+| ![](../../plugins/unslop-apps/pictures/before-blocked.png) | ![](pictures/skill-blocked.png) | ![](../../plugins/unslop-apps/pictures/after-blocked.png) |
 
 ## What the audit found in 0.1.0
 

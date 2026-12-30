@@ -63,7 +63,7 @@ the direction says.
 ## Copy
 
 - `Text("Save")` with the string in the Kotlin → `stringResource(R.string.save)`
-- `"$count day(s)"` → a `plurals` resource
+- `"5 day(s)"` built from a number and a word → a `plurals` resource
 - A greeting title → the screen or the period as the title
 - Exclamation marks in interface text → a plain statement
 - Trailing periods on labels, titles and buttons → none

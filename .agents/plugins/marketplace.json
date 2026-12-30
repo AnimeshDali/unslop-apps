@@ -8,7 +8,7 @@
       "name": "unslop-apps",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/unslop-apps"
       },
       "policy": {
         "installation": "AVAILABLE",
