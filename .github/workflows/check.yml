@@ -4,7 +4,7 @@ name: Check
 
 on:
   push:
-    branches: [main, apple-and-more]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -65,3 +65,22 @@ jobs:
           xcrun simctl ui booted increase_contrast disabled
           xcrun simctl status_bar booted clear
           ls -l screen.png
+
+  # The commands in the README, run against the published repository.
+  published:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install from GitHub in Codex
+        run: |
+          npm install --global @openai/codex
+          codex plugin marketplace add AnimeshDali/unslop-apps
+          codex plugin add unslop-apps@unslop-apps-marketplace
+          find ~/.codex/plugins/cache -path '*references/apple/passes.md' | grep .
+      - name: Install from GitHub in Antigravity
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          export PATH="$HOME/.local/bin:$PATH"
+          agy plugin install https://github.com/AnimeshDali/unslop-apps
+          find ~/.gemini -path '*references/apple/passes.md' | grep .
