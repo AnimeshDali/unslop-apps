@@ -114,8 +114,9 @@ class Shots {
                 factory = {
                     // A service draws this window with the app's own theme.
                     val themed = ContextThemeWrapper(app, app.applicationInfo.theme)
+                    val text = String::class.java
                     val build = BlockOverlay::class.java.declaredMethods
-                        .first { m -> m.name.startsWith("buildView") && m.parameterTypes.size == 2 }
+                        .first { m -> m.name.startsWith("buildView") && m.parameterTypes.toList() == listOf(text, text) }
                     build.isAccessible = true
                     build.invoke(
                         BlockOverlay(themed),
