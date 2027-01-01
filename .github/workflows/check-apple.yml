@@ -29,6 +29,7 @@ jobs:
           xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
             -target arm64-apple-ios17.0-simulator tests/apple/Snippets.swift
       - name: Run the guide's simulator commands
+        timeout-minutes: 10
         run: |
           id=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$id"
@@ -38,6 +39,8 @@ jobs:
           xcrun simctl ui booted increase_contrast enabled
           xcrun simctl status_bar booted override --time 9:41
           xcrun simctl io booted screenshot screen.png
+          # Without job control, a script's background commands ignore the signal that ends a recording.
+          set -m
           xcrun simctl io booted recordVideo clip.mp4 & recording=$!
           sleep 8; kill -INT $recording; wait $recording || true
           xcrun simctl ui booted appearance light
