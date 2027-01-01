@@ -48,8 +48,8 @@ Checked in January 2027. Look again before sending anything in.
   [within the first 10](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)
 - It only makes sense with sound → short words on the picture, because it starts muted
 - Every scene a little too fast → somebody who has never seen the app needs time to find the subject, see
-  it change and enjoy it. A feature that got 3 seconds of ours was over before
-  anybody took it in. It got two steps and about 11 seconds instead
+  it change and enjoy it. One feature of ours got 3 seconds and was over before anybody took it in. With
+  two steps and about 11 seconds it has room
 - A small joke that turns into the main thing → give it its time, once, and not as the picture on the
   store page
 - The view zooms in and out, bounces, or dives → one slow curve for each shot

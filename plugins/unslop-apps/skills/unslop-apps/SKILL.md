@@ -52,8 +52,9 @@ and **where the two disagree, the platform file wins**.
    Reasoning from source alone is the last resort. When you do it, say so in the report rather than
    implying you looked.
 2. **Audit.** Go through the platform's `signs.md`, and the signs in each file you picked from the table
-   above. List every sign you find, one line each, with the file and the line it lives on. Then run the checklist at the end of this file and the one in
-   `passes.md`, and write down how many lines pass. That is the score before.
+   above. List every sign you find, one line each, with the file and the line it lives on. Then run the
+   checklist at the end of this file and the one in `passes.md`, and write down how many lines pass. That
+   is the score before.
 3. **Decide how much to change.**
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process.
    - **Light slop**, a screen that is mostly designed with a few signs left. Fix only what the audit
