@@ -9,6 +9,8 @@ on:
       - 'tests/apple/**'
       - 'plugins/unslop-apps/skills/unslop-apps/references/apple/**'
       - 'plugins/unslop-apps/skills/unslop-apps/references/effects.md'
+      - 'plugins/unslop-apps/skills/unslop-apps/references/sound.md'
+      - 'plugins/unslop-apps/skills/unslop-apps/references/widgets.md'
   workflow_dispatch:
 
 permissions:
@@ -36,8 +38,10 @@ jobs:
           xcrun simctl ui booted increase_contrast enabled
           xcrun simctl status_bar booted override --time 9:41
           xcrun simctl io booted screenshot screen.png
+          xcrun simctl io booted recordVideo clip.mp4 & recording=$!
+          sleep 8; kill -INT $recording; wait $recording || true
           xcrun simctl ui booted appearance light
           xcrun simctl ui booted content_size large
           xcrun simctl ui booted increase_contrast disabled
           xcrun simctl status_bar booted clear
-          ls -l screen.png
+          ls -l screen.png clip.mp4
