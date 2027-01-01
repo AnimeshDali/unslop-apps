@@ -2,7 +2,8 @@
 
 Read this when a part of the app lives outside it: a home screen widget, a window that floats, a Live
 Activity. People look at it far more often than at the app, on a background you did not choose, among
-things they arranged themselves.
+things they arranged themselves. "Ours" means the game this was learned on,
+[Under the Eaves](https://github.com/AnimeshDali/Under-the-Eaves-Public-Repo).
 
 ## What a widget can do
 

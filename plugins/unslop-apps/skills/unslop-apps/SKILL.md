@@ -51,8 +51,8 @@ and **where the two disagree, the platform file wins**.
 1. **See the screen.** Follow the platform's `seeing.md` and get an actual image if you can.
    Reasoning from source alone is the last resort. When you do it, say so in the report rather than
    implying you looked.
-2. **Audit.** Go through the platform's `signs.md` and list every sign you find, one line each, with
-   the file and the line it lives on. Then run the checklist at the end of this file and the one in
+2. **Audit.** Go through the platform's `signs.md`, and the signs in each file you picked from the table
+   above. List every sign you find, one line each, with the file and the line it lives on. Then run the checklist at the end of this file and the one in
    `passes.md`, and write down how many lines pass. That is the score before.
 3. **Decide how much to change.**
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process.
@@ -207,7 +207,7 @@ sparkle are slop even inside a logo, so they do not count as brand unless the us
 - **A disabled control says why**, right beside it.
 - **Keep press feedback.** Never strip it, and never replace it with a bounce. It ends when the finger
   lifts.
-- **What a gesture does, a button does too**, like making something bigger.
+- **No action works by gesture only.** What a pinch makes bigger, a button makes bigger too.
 - **One radius for each kind of thing, and few borders.** An inner radius equals the outer one minus
   the padding between them. Two surfaces that already differ in tone need no line between them.
 - **Counts and meta are quiet text**, not glowing pills.
@@ -252,7 +252,7 @@ Run this with the screen in front of you, together with the one in the platform'
 - [ ] Figures that change or line up are tabular
 - [ ] What the user came for is at the top, and not everything is a card
 - [ ] One primary action
-- [ ] Nothing stays highlighted after a touch, and every gesture has a button that does the same
+- [ ] Nothing stays highlighted after a touch, and no action works by gesture only
 - [ ] Each control suits its data, and a disabled one says why
 - [ ] At most one moving moment, with a still version when motion is reduced
 - [ ] Notifications, widgets, overlays and the icon share the palette and type

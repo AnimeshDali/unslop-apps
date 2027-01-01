@@ -2,7 +2,8 @@
 
 Read this when the app gets its store pictures, its icon or a video. For most people this is the first
 screen of the app, and it is where slop comes back: a sky nobody asked for, a phone floating at an angle,
-and words like seamless.
+and words like seamless. "Ours" means the game this was learned on,
+[Under the Eaves](https://github.com/AnimeshDali/Under-the-Eaves-Public-Repo).
 
 ## What the stores ask for
 

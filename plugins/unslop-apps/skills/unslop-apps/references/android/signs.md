@@ -93,7 +93,7 @@ the direction says.
 
 ## Touch
 
-- A card or object that stays highlighted after the finger has gone → clear it when the finger lifts or the gesture is cancelled. A mouse that moves on ends its own hover, and a finger does not
+- A card or object that stays highlighted after the finger has gone → clear it when the finger lifts or the gesture is cancelled. Hover styles are for a mouse, which ends them by moving on
 - A menu that opens and closes again with the same tap → it listens only after that finger has lifted
 - A pinch that zooms toward the middle of the view → toward the fingers. `detectTransformGestures` gives their `centroid`
 - **[A]** Zoom, size or turning by gesture only → buttons that do the same

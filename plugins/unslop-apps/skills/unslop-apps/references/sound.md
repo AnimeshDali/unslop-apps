@@ -5,6 +5,8 @@ Read this when the app makes sound: music, places, voices, or buttons that click
 **You cannot hear.** You can measure a sound, and that finds many faults, but it does not tell you whether
 it is good. Say what you measured, and ask the user to listen before anything is called done.
 
+"Ours" means the game this was learned on, [Under the Eaves](https://github.com/AnimeshDali/Under-the-Eaves-Public-Repo).
+
 ## Signs
 
 Signs marked **[A]** are accessibility faults as well. Fix those whatever the direction says.
