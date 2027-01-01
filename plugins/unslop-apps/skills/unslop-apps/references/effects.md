@@ -29,6 +29,7 @@ An effect picked because it looks good on any app is the slop this skill removes
 | **Image accordion** | Narrow strips, and the tapped one widens | A `Row` with an animated `weight` | An `HStack` with an animated frame width | Choosing between a few modes or projects |
 | **ASCII animation** | A picture drawn as moving characters | Text in a mono font on a `Canvas`, on a coarse grid | The same, with resolved `Text` on a `Canvas` | Developer tools, title and loading screens |
 | **Dither burst** | A dotted image breaks apart and settles | An ordered-dither pattern with `drawPoints` | A Metal `.colorEffect`, or dots on a `Canvas` | Title screens, revealing a result |
+| **Hidden cut** | Something passes in front, and the place behind it has changed | Both places in one `Box`, a cover that crosses on `translationX`, and the swap while it fills the screen | The same in a `ZStack`, with `.offset` on the cover | Travel between places, levels or years |
 
 The accordion animates width, which costs a new layout on every frame. Keep the strips few and their
 contents simple.
@@ -44,8 +45,33 @@ contents simple.
 - **A frame loop you write yourself ignores the system's motion setting.** On Android, check
   `ValueAnimator.areAnimatorsEnabled()`. On iPhone, read `accessibilityReduceMotion` and pass it to
   `TimelineView(.animation(paused:))`. Draw one still frame instead.
+- **Add up movement, never multiply it.** `phase += speed * dt` on each frame. With `phase = time * speed`,
+  a small change of speed moves everything at once, and people race or tremble. Take the steps of
+  somebody who walks from the distance they have gone.
+- **Count a very long frame as a short one**, such as 0.05 seconds. Otherwise everything jumps after a
+  hitch.
+- **The same thing stays in the same spot** when one screen replaces another. Put a shared title, button
+  or object at the same coordinates on both, and only the rest seems to move.
+- **A tap skips anything longer than a second.**
 - **Text over an effect meets its contrast floor against the worst frame**, not the average one.
 - **Check the licence** of every model, font and image, and credit it.
+
+## Seeing it move
+
+One screenshot says nothing about movement. Record a clip, then lay its frames out on one sheet. Android
+records with [`adb shell screenrecord`](https://developer.android.com/tools/adb#screenrecord), the iPhone
+simulator with `xcrun simctl io booted recordVideo clip.mp4`.
+
+```bash
+# Eight seconds from second 4, as four frames a second on one sheet
+ffmpeg -ss 4 -t 8 -i clip.mp4 -vf "fps=4,scale=200:-1,tile=8x4" -frames:v 1 sheet.png
+```
+
+- **Read it in rows.** Look for a frame that does not belong, something that appears from nowhere, a
+  subject that leaves the picture, and two frames that are the same in the middle of a move.
+- **Take the same seconds again after a change**, and compare the two sheets.
+- **Look at the start, the middle and the end** of every change of speed. Faults hide there.
+- **A sheet does not show smoothness.** Count the frames on a weak phone for that, or ask the user.
 
 ---
 

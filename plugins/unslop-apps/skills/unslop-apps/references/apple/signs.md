@@ -79,6 +79,16 @@ says.
 - A widget that still uses the default template → the app's own palette and type
 - **[A]** An `Image` with neither a label nor a decorative marking → one or the other
 
+## Touch
+
+- A card or object that stays highlighted after the finger has gone → clear it when the finger lifts or the gesture is cancelled. A mouse that moves on ends its own hover, and a finger does not
+- A menu that opens and closes again with the same tap → it listens only after that finger has lifted
+- A pinch that zooms toward the middle of the view → toward the fingers. `MagnifyGesture` gives its `startAnchor`
+- **[A]** Zoom, size or turning by gesture only → buttons that do the same
+- A panel drawn for a wide screen and cut off on an upright phone → draw it for the narrow screen first, and let it scroll
+- An angle, a size or a place that the user set and the app forgets → `@SceneStorage` keeps small things like these. It is a fault in behaviour, so name it in the report first
+- No visible way to close a full screen, or a way home that sits inside a menu → one clear button, at the edge
+
 ## Motion
 
 - `.repeatForever` on something that is not live → static

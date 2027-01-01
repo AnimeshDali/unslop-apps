@@ -58,6 +58,28 @@ adb shell settings put system font_scale 1.3
 adb shell "cmd uimode night yes"
 ```
 
+### An emulator in the cloud
+
+With no phone and no emulator at hand, one of GitHub's Linux runners can run the real app. Ask before
+adding it to a private repository, because its minutes cost money there. This starts a virtual phone
+that was made with the name `phone`.
+
+```bash
+# Let the emulator use the processor directly, or it takes far too long
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+"$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect &
+```
+
+- **It has no graphics chip.** An ordinary screen is fine. A game can take minutes for its first picture,
+  so wait for a line in the log instead of a number of seconds, and keep each finger down until a
+  picture shows it: `adb shell input motionevent DOWN x y`, then `MOVE` and `UP`.
+- **Find things by their words.** `adb shell uiautomator dump` lists everything on the screen with its
+  edges, in the app, in the phone's own dialogs and on the home screen.
+- **A check that fails may be wrong itself.** Look at its pictures before changing the app.
+- **It says nothing about smoothness, warmth, battery or sound.** Put those on a short list for the user
+  to try on a real phone.
+
 ## 3. Android Studio previews
 
 `@Preview` composables render in the IDE. Good for a person, useless to an agent with no

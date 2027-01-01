@@ -46,7 +46,8 @@ A macOS runner on GitHub Actions can do either of the above and attach the pictu
 minutes are free for public repositories and cost more than Linux ones for private repositories, so ask
 before adding it to a private one.
 
-Failing that, ask the user for a screenshot from their phone, in light and in dark.
+Failing that, ask the user for a screenshot from their phone, in light and in dark. For anything that
+moves, ask for a screen recording. It often shows a fault that nobody thought to describe.
 
 ## 4. Reasoning from the source
 
