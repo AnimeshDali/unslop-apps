@@ -1,9 +1,11 @@
 // Uses every SwiftUI and UIKit name the Apple guide recommends, so that the compiler can say
 // whether each one is real and takes the arguments the guide gives it. It is never run.
 // Usage: see .github/workflows/check-apple.yml
+import AVFAudio
 import CoreMotion
 import RealityKit
 import SwiftUI
+import WidgetKit
 
 struct Guide: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -126,3 +128,23 @@ struct Glass: View {
 @MainActor func picture() -> UIImage? { ImageRenderer(content: Text("a")).uiImage }
 
 let tilt = CMMotionManager()
+
+struct Touch: View {
+    @SceneStorage("angle") private var angle = 0.0
+    @State private var from = UnitPoint.center
+
+    var body: some View {
+        Text("a").rotationEffect(.degrees(angle)).offset(x: 20)
+            .gesture(MagnifyGesture().onChanged { from = $0.startAnchor })
+    }
+}
+
+struct OnTheHomeScreen: View {
+    @Environment(\.widgetRenderingMode) private var mode
+
+    var body: some View {
+        Text(mode == .fullColor ? "a" : "b").containerBackground(for: .widget) { Color.accentColor }
+    }
+}
+
+func quiet() throws { try AVAudioSession.sharedInstance().setCategory(.ambient) }

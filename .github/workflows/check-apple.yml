@@ -9,6 +9,8 @@ on:
       - 'tests/apple/**'
       - 'plugins/unslop-apps/skills/unslop-apps/references/apple/**'
       - 'plugins/unslop-apps/skills/unslop-apps/references/effects.md'
+      - 'plugins/unslop-apps/skills/unslop-apps/references/sound.md'
+      - 'plugins/unslop-apps/skills/unslop-apps/references/widgets.md'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +29,7 @@ jobs:
           xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
             -target arm64-apple-ios17.0-simulator tests/apple/Snippets.swift
       - name: Run the guide's simulator commands
+        timeout-minutes: 10
         run: |
           id=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$id"
@@ -36,8 +39,15 @@ jobs:
           xcrun simctl ui booted increase_contrast enabled
           xcrun simctl status_bar booted override --time 9:41
           xcrun simctl io booted screenshot screen.png
+          # Without job control, a script's background commands ignore the signal that ends a recording.
+          set -m
+          xcrun simctl io booted recordVideo clip.mp4 2> recording.txt & recording=$!
+          # A slow Mac needs a while to begin. Stopped before that, it leaves no file.
+          for _ in $(seq 90); do grep -q "Recording started" recording.txt && break; sleep 1; done
+          sleep 5; kill -INT $recording; wait $recording || true
+          cat recording.txt
           xcrun simctl ui booted appearance light
           xcrun simctl ui booted content_size large
           xcrun simctl ui booted increase_contrast disabled
           xcrun simctl status_bar booted clear
-          ls -l screen.png
+          ls -l screen.png clip.mp4

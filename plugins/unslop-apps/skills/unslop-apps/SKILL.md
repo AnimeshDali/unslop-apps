@@ -1,6 +1,6 @@
 ---
 name: unslop-apps
-description: Makes an iPhone, iPad or Android app look designed instead of AI-generated. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, in SwiftUI, UIKit, Jetpack Compose or Android Views. Use when the user says a mobile app or screen looks AI-generated, vibecoded, generic, like a template or like every other app, or asks to unslop, polish, restyle, clean up or redesign one. Also use for the usual tells, such as a stock purple or blue theme, gradient cards, everything in identical cards, emoji in labels, plus and minus buttons doing a slider's job, spacing that follows no scale, text that ignores the system font size, or tap targets that are too small. For websites, use a web design skill instead.
+description: Makes an iPhone, iPad or Android app look designed instead of AI-generated. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, in SwiftUI, UIKit, Jetpack Compose or Android Views. Use when the user says a mobile app or screen looks AI-generated, vibecoded, generic, like a template or like every other app, or asks to unslop, polish, restyle, clean up or redesign one. Also use for the usual tells, such as a stock purple or blue theme, gradient cards, everything in identical cards, emoji in labels, plus and minus buttons doing a slider's job, spacing that follows no scale, text that ignores the system font size, or tap targets that are too small. Covers games and illustrated apps, widgets, sound and store pages too. For websites, use a web design skill instead.
 license: CC-BY-4.0
 metadata:
   adapted-from: unslop by Damir Sokolovsky
@@ -31,17 +31,30 @@ and **where the two disagree, the platform file wins**.
   Android's buttons looks as generated as one with none.
 - **Flutter, React Native and Compose Multiplatform** follow the values and platform habits of the
   phone they run on. The API names in these files will not match, so use the framework's own.
+- **Godot, Unity and other game engines** do the same for their menus and buttons. Sizes, contrast and
+  touch count there too, and the scene itself has its own file below.
 - **Mac, Watch, TV and headset apps are not covered.** Say so if asked, rather than stretching these
   numbers to fit.
+
+## Read more when the app has it
+
+| The app has | Read |
+|---|---|
+| A game world, an illustration, a 3D object, a place to walk through | [scenes.md](references/scenes.md) |
+| Anything that moves, beyond feedback | [effects.md](references/effects.md) |
+| Music, voices, places or clicks that can be heard | [sound.md](references/sound.md) |
+| A widget, a floating window or a Live Activity | [widgets.md](references/widgets.md) |
+| Store pictures, an icon or a trailer to make | [store.md](references/store.md) |
 
 ## Run it
 
 1. **See the screen.** Follow the platform's `seeing.md` and get an actual image if you can.
    Reasoning from source alone is the last resort. When you do it, say so in the report rather than
    implying you looked.
-2. **Audit.** Go through the platform's `signs.md` and list every sign you find, one line each, with
-   the file and the line it lives on. Then run the checklist at the end of this file and the one in
-   `passes.md`, and write down how many lines pass. That is the score before.
+2. **Audit.** Go through the platform's `signs.md`, and the signs in each file you picked from the table
+   above. List every sign you find, one line each, with the file and the line it lives on. Then run the
+   checklist at the end of this file and the one in `passes.md`, and write down how many lines pass. That
+   is the score before.
 3. **Decide how much to change.**
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process.
    - **Light slop**, a screen that is mostly designed with a few signs left. Fix only what the audit
@@ -73,6 +86,12 @@ and **where the two disagree, the platform file wins**.
   font, icon, image and model.
 - **Take a reference's qualities, not its content.** If the user gives one, name what you are taking,
   like its contrast or its spacing. Never copy its branding, artwork or code.
+- **A design that was turned down gets new options**, drawn and side by side, not another round of polish
+  on the same one. Keep the earlier ones, because people go back to them.
+- **Ask for a photo of anything real** before drawing it: a building, a dish, a dress, an instrument.
+  Memory gives the average of every country. Somebody from the place has the last word.
+- **The user's feedback covers more than the spot it points at.** Look for the same fault on every other
+  screen, and name what you find.
 - **Say what you could not check.** A rendered picture says nothing about smoothness, sound,
   vibration or battery. Those need a real phone.
 
@@ -146,6 +165,8 @@ sparkle are slop even inside a logo, so they do not count as brand unless the us
   or the period.
 - **Sentence case**, unless the platform's habit for that element is different. Never all capitals.
 - **Short labels.** `Search`, not `Search anything…`. A button says what it does.
+- **Take out words the design already says**, like `Tap to start` under the only thing there is to tap.
+  Keep the spoken label.
 - **No trailing periods** on titles, labels, buttons and captions.
 - **No hype words**: supercharge, seamless, unlock, magic, revolutionize, and no `AI-powered` on
   everything.
@@ -173,6 +194,7 @@ sparkle are slop even inside a logo, so they do not count as brand unless the us
 - **Not everything is a card.** Group related rows under a quiet label on the plain background, and
   keep cards for the one or two things that really are separate objects.
 - **One primary action per screen**, and at most one secondary beside it.
+- **What two screens share stays in the same spot on both**, such as a title or a main button.
 - **Use the platform's own structure** for navigation, lists, sheets and safe areas. It brings
   behaviour that a hand-built copy will miss.
 - **Adapt by the platform's size classes**, not by a guessed width.
@@ -184,7 +206,9 @@ sparkle are slop even inside a logo, so they do not count as brand unless the us
 - **Design every state**: default, pressed, focused, selected, disabled, loading and error, and hover
   where a pointer is likely. Never remove the focus indicator.
 - **A disabled control says why**, right beside it.
-- **Keep press feedback.** Never strip it, and never replace it with a bounce.
+- **Keep press feedback.** Never strip it, and never replace it with a bounce. It ends when the finger
+  lifts.
+- **No action works by gesture only.** What a pinch makes bigger, a button makes bigger too.
 - **One radius for each kind of thing, and few borders.** An inner radius equals the outer one minus
   the padding between them. Two surfaces that already differ in tone need no line between them.
 - **Counts and meta are quiet text**, not glowing pills.
@@ -211,6 +235,7 @@ sparkle are slop even inside a logo, so they do not count as brand unless the us
 - **Short for feedback, a little longer for things that enter.** At most one entrance on load. Nobody
   waits for an animation before they can act.
 - **Nothing jumps or stutters on the slowest phone you support.** Give a heavy effect a lighter version.
+- **Look at it as a sheet of frames**, not as one picture. `effects.md` says how.
 - **Respect the system's reduced-motion setting**, and check that your own code really does.
 
 ## Checklist
@@ -228,6 +253,7 @@ Run this with the screen in front of you, together with the one in the platform'
 - [ ] Figures that change or line up are tabular
 - [ ] What the user came for is at the top, and not everything is a card
 - [ ] One primary action
+- [ ] Nothing stays highlighted after a touch, and no action works by gesture only
 - [ ] Each control suits its data, and a disabled one says why
 - [ ] At most one moving moment, with a still version when motion is reduced
 - [ ] Notifications, widgets, overlays and the icon share the palette and type
@@ -241,6 +267,7 @@ Run this with the screen in front of you, together with the one in the platform'
 - Do not put one platform's controls on the other.
 - Do not break a tap target or a contrast floor for the sake of a direction.
 - Do not claim you looked at the screen when you read the source. Say which it was.
+- Do not say a sound is good. You measured it, and somebody else has to listen.
 - Do not add a hero image to an app screen. That idea is for landing pages.
 - Do not change behaviour during a design pass. If a pass needs a logic change, name it in the report
   and do it separately.

@@ -26,6 +26,13 @@ the apps you choose. This is its first version, and the app today.
 The skill did the redesign in between, and the bird came later.
 [See what each step changed](examples/danfe-watch).
 
+## Learned from a game: Under the Eaves
+
+[Under the Eaves](https://github.com/AnimeshDali/Under-the-Eaves-Public-Repo) is a small street builder by
+Mai Le and Animesh Dali. The skill didn't make it. What went wrong along the way became the guides to
+scenes, sound, widgets and store pages.
+[See the first drafts beside what replaced them](examples/under-the-eaves).
+
 ## Install
 
 **Claude Code**
@@ -70,6 +77,8 @@ It shows you the audit and the direction, and waits for your answer before it ed
 - **Direction.** The app's character, its world, the one or two moments that matter, one signature
   detail, and at most one effect.
 - **Passes.** Spacing, color, icons, copy, type, layout, details, visuals and motion, in that order.
+- **More, when the app has it.** Game worlds and 3D, sound, home screen widgets, store pictures and trailers
+  each have a guide of their own.
 - **Check.** Light and dark, small and large screens, the largest font size, contrast, touch targets,
   and animations turned off.
 
@@ -82,7 +91,8 @@ Android app, and there is no iPhone example here yet. Mac, Watch and TV apps are
 ## License
 
 [CC BY 4.0](LICENSE), the same as the original. You can use, change and share it, including
-commercially, if you credit Damir Sokolovsky for unslop and Animesh Dali for this version.
+commercially, if you credit Damir Sokolovsky for unslop and Animesh Dali for this version. The pictures of
+Under the Eaves are not part of that. They belong to Mai Le and Animesh Dali.
 
 What is different from the original:
 
@@ -91,3 +101,4 @@ What is different from the original:
   and iPad.
 - There are guides to seeing an app's screen, using screenshot tests or a simulator.
 - The working rules and the effects library are new.
+- So are the guides to scenes, sound, widgets and store pages.
