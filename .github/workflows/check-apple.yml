@@ -4,9 +4,9 @@ name: Check the Apple guide
 
 on:
   push:
-    branches: [main]
     paths:
       - 'tests/apple/**'
+      - 'plugins/unslop-apps/skills/unslop-apps/assets/apple/**'
       - 'plugins/unslop-apps/skills/unslop-apps/references/apple/**'
       - 'plugins/unslop-apps/skills/unslop-apps/references/effects.md'
       - 'plugins/unslop-apps/skills/unslop-apps/references/sound.md'
@@ -28,6 +28,12 @@ jobs:
           sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
           xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
             -target arm64-apple-ios17.0-simulator tests/apple/Snippets.swift
+      - name: Compile the starter files
+        run: |
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          xcrun --sdk iphonesimulator swiftc -typecheck -sdk "$sdk" \
+            -target arm64-apple-ios17.0-simulator tests/apple/Starters.swift \
+            plugins/unslop-apps/skills/unslop-apps/assets/apple/*.swift
       - name: Run the guide's simulator commands
         timeout-minutes: 10
         run: |
