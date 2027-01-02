@@ -26,9 +26,9 @@ For iPhone, iPad and Android, in SwiftUI, UIKit, Jetpack Compose and Android Vie
 
 That took nine releases. The skill now has their design steps in one run.
 
-| 1. It works | 2. A palette, type and order | 3. One living thing | 4. Buttons worth pressing | 5. Its own theme |
-|---|---|---|---|---|
-| ![Grey cards on stock purple](plugins/unslop-apps/pictures/before-screen.png) | ![One palette, a large serif figure and sliders](examples/danfe-watch/pictures/skill-screen.png) | ![A rooster standing on the card](examples/danfe-watch/pictures/creature-screen.png) | ![Large buttons that look like blocks](examples/danfe-watch/pictures/touch-screen.png) | ![The danphe, and the app's new name](plugins/unslop-apps/pictures/after-screen.png) |
+| 1. It works | 2. A palette, type and order | 3. Its own theme, one living thing, and buttons worth pressing |
+|---|---|---|
+| ![Grey cards on stock purple](plugins/unslop-apps/pictures/before-screen.png) | ![One palette, a large serif figure and sliders](examples/danfe-watch/pictures/skill-screen.png) | ![The danphe, and the app's new name](plugins/unslop-apps/pictures/after-screen.png) |
 
 The bird was a mix. The danphe was Animesh's idea, and a bird that watches you was Claude's.
 [See what each step changed](examples/danfe-watch).
