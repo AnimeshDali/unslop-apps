@@ -41,8 +41,11 @@ jobs:
           xcrun simctl io booted screenshot screen.png
           # Without job control, a script's background commands ignore the signal that ends a recording.
           set -m
-          xcrun simctl io booted recordVideo clip.mp4 & recording=$!
-          sleep 8; kill -INT $recording; wait $recording || true
+          xcrun simctl io booted recordVideo clip.mp4 2> recording.txt & recording=$!
+          # A slow Mac needs a while to begin. Stopped before that, it leaves no file.
+          for _ in $(seq 90); do grep -q "Recording started" recording.txt && break; sleep 1; done
+          sleep 5; kill -INT $recording; wait $recording || true
+          cat recording.txt
           xcrun simctl ui booted appearance light
           xcrun simctl ui booted content_size large
           xcrun simctl ui booted increase_contrast disabled
