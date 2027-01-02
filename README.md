@@ -13,6 +13,8 @@ For iPhone, iPad and Android, in SwiftUI, UIKit, Jetpack Compose and Android Vie
 **Built by Animesh Dali**, from [unslop](https://github.com/heydamir/unslop) for websites by Damir Sokolovsky
 ([@heydamir](https://x.com/heydamir)).
 
+**[Install](#install)** · **[The prompt](#use-it)** · **[What one run does](#what-one-run-does)** · **[Examples](examples)**
+
 ## From this to this: Danfe Watch
 
 [Danfe Watch](https://github.com/AnimeshDali/Danfe-Watch) puts a daily and a weekly time limit on the apps you choose.
@@ -62,7 +64,7 @@ It asks something like this, with themes worked out from your app:
 ```text
 Use unslop-apps. Do the full run on this app.
 Who it is for, and when they open it: ...
-I would love to see in it: <a place, an animal, a tool, a food, a memory, or "you choose">
+I would love to see in it: <a place, an animal, a tool, or "you choose">
 Keep as it is: ...
 Test on: <phone, tablet, the oldest version you support>
 ```
