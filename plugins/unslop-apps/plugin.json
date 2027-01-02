@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unslop-apps",
-  "version": "1.2.0",
-  "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
+  "version": "2.0.0",
+  "description": "Takes an iPhone, iPad or Android app that looks AI-generated and gives it a look of its own in one run: a theme mixed from your idea and what the app does, then palette, type, layout, controls, a living picture of the app's state, touch, sound and every other screen. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
   "author": {
     "name": "Animesh Dali",
     "url": "https://github.com/AnimeshDali"
@@ -18,6 +18,7 @@
     "mobile",
     "app-design",
     "ui",
+    "theme",
     "ai-generated",
     "vibecoded",
     "unslop"
@@ -26,8 +27,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Unslop Apps",
-        "shortDescription": "Make a mobile app look designed, not AI-generated",
-        "longDescription": "Makes an iPhone, iPad or Android app look designed instead of AI-generated: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
+        "shortDescription": "Give a plain app a look of its own, in one run",
+        "longDescription": "Takes an iPhone, iPad or Android app that looks AI-generated and gives it a look of its own in one run: a theme mixed from your idea and what the app does, then palette, type, layout, controls, a living picture of the app's state, touch, sound and every other screen. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
         "developerName": "Animesh Dali",
         "category": "Design",
         "capabilities": [
@@ -36,9 +37,9 @@
         ],
         "websiteURL": "https://github.com/AnimeshDali/unslop-apps",
         "defaultPrompt": [
-          "Make my app look less AI-generated",
+          "Give this app a look of its own. Do the full run",
           "Audit this app's main screen for signs of slop",
-          "Unslop the settings screen"
+          "Redesign the settings screen so it matches the rest"
         ],
         "brandColor": "#EC8B34",
         "composerIcon": "./.claude-plugin/icon.png",

@@ -1,0 +1,65 @@
+# Builds the canal lock: Danfe Watch 0.1.0 with examples/canal-lock laid over it, using the skill's own
+# starter files for Android. Runs the app's tests and draws the pictures, which are attached to the run.
+name: Build the canal lock
+
+on:
+  push:
+    paths:
+      - 'examples/canal-lock/app/**'
+      - 'plugins/unslop-apps/skills/unslop-apps/assets/android/**'
+      - '.github/workflows/canal-lock.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check out Danfe Watch 0.1.0
+        uses: actions/checkout@v5
+        with:
+          repository: AnimeshDali/Danfe-Watch
+          ref: v0.1.0
+          path: app-under-test
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Lay the canal lock over it
+        run: |
+          code=app-under-test/app/src/main/java/com/animeshdali/appbudget
+          cp -r examples/canal-lock/app/. app-under-test/app/
+          for file in plugins/unslop-apps/skills/unslop-apps/assets/android/*.kt; do
+            sed 's/^package your\.app\.ui/package com.animeshdali.appbudget.ui/' "$file" > "$code/ui/$(basename "$file")"
+          done
+          cp examples/danfe-watch/render/Shots.kt app-under-test/app/src/test/java/com/animeshdali/appbudget/
+          cat examples/danfe-watch/render/screenshot-tests.gradle.kts >> app-under-test/app/build.gradle.kts
+
+      - name: Test it, draw it and build the app
+        working-directory: app-under-test
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --no-build-cache --continue -Proborazzi.test.record=true
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canal-lock
+          path: |
+            app-under-test/app/build/outputs/roborazzi/
+            app-under-test/app/build/reports/tests/
+          if-no-files-found: warn

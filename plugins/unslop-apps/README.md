@@ -1,37 +1,33 @@
 # Unslop Apps
 
-## About
+**One prompt takes an app that works but looks generated, and gives it a look of its own.**
 
-Unslop Apps makes an iPhone, iPad or Android app look designed instead of AI-generated. It lists what
-gives the screen away, sets a direction taken from what the app does, and then fixes the screen in
-nine passes. It works with SwiftUI, UIKit, Jetpack Compose and Android Views, inside
+It works out what your app is really about, asks you for one thing you love, and turns the two into a theme that no
+other app could have. Then it carries that theme all the way through: palette, type, layout, controls, one living
+picture of what the app is doing, touch, sound, the icon and every other screen.
+
+For iPhone, iPad and Android, in SwiftUI, UIKit, Jetpack Compose and Android Views. It runs inside
 [Claude Code](https://code.claude.com), [Codex](https://developers.openai.com/codex) and
 [Google Antigravity](https://antigravity.google).
 
-It is a version for apps of [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
-([@heydamir](https://x.com/heydamir)), which does the same for websites.
+**Built by Animesh Dali**, from [unslop](https://github.com/heydamir/unslop) for websites by Damir Sokolovsky
+([@heydamir](https://x.com/heydamir)).
 
-**Built by Animesh Dali**
+## From this to this: Danfe Watch
 
-## Made with it: Danfe Watch
+[Danfe Watch](https://github.com/AnimeshDali/Danfe-Watch) puts a daily and a weekly time limit on the apps you choose.
 
-[Danfe Watch](https://github.com/AnimeshDali/Danfe-Watch) puts a daily and a weekly time limit on
-the apps you choose. This is its first version, and the app today.
-
-| Before | After |
+| Before, 0.1.0 | After, 0.9.0 |
 |---|---|
 | ![The first version: grey cards stacked on Material's stock purple theme](pictures/before-screen.png) | ![Danfe Watch today: a danphe on a post above the time left, and a large Lock button](pictures/after-screen.png) |
 | ![The first blocking screen: plain text and a grey button](pictures/before-blocked.png) | ![The blocking screen today: the danphe staring, above the same message](pictures/after-blocked.png) |
 
-The skill did the redesign in between, and the bird came later.
+That took nine releases. The skill now has their design steps in one run.
 [See what each step changed](https://github.com/AnimeshDali/unslop-apps/tree/main/examples/danfe-watch).
 
-## Learned from a game: Under the Eaves
-
-[Under the Eaves](https://github.com/AnimeshDali/Under-the-Eaves-Public-Repo) is a small street builder by
-Mai Le and Animesh Dali. The skill didn't make it. What went wrong along the way became the guides to
-scenes, sound, widgets and store pages.
-[See the first drafts beside what replaced them](https://github.com/AnimeshDali/unslop-apps/tree/main/examples/under-the-eaves).
+**Yours will not look like that one.** The bird belongs to Danfe Watch. The same plain first version, taken through
+the stages again with another theme, became
+[a canal lock printed like a linocut](https://github.com/AnimeshDali/unslop-apps/tree/main/examples/canal-lock).
 
 ## Install
 
@@ -44,41 +40,48 @@ In Claude Code:
 It also works in Codex and Google Antigravity. The
 [project page](https://github.com/AnimeshDali/unslop-apps#install) says how to install it there.
 
-## Use
+## Use it
 
-Open your app's project and ask in your own words. For example:
+Open your app's project and paste this.
 
-- "Make this app look less AI-generated."
-- "Check the main screen for signs of slop, but don't change anything yet."
+```text
+Use unslop-apps to give this app a look of its own. Do the full run.
+Ask me about the theme once, then go all the way to the end.
+```
+
+It asks for a thing, a place or a creature you would love to see in it, and offers three themes of its own. Answer with
+a word, a number, or "you choose".
+
+Smaller jobs work too.
+
+- "Check the main screen for signs of slop, but don't change anything."
 - "Redesign the settings screen so it matches the rest of the app."
+- "Make it quieter." Or bolder, denser, warmer, more playful.
 
-It shows you the audit and the direction, and waits for your answer before it edits anything.
+## What one run does
 
-- **Audit.** Every sign of slop, with the file and line it is on.
-- **Direction.** The app's character, its world, the one or two moments that matter, one signature
-  detail, and at most one effect.
-- **Passes.** Spacing, color, icons, copy, type, layout, details, visuals and motion, in that order.
-- **More, when the app has it.** Game worlds and 3D, sound, home screen widgets, store pictures and trailers
-  each have a guide of their own.
-- **Check.** Light and dark, small and large screens, the largest font size, contrast, touch targets,
-  and animations turned off.
+| Stage | You get |
+|---|---|
+| 1. See and audit | Pictures of every screen, every sign of slop with its file and line, and a score |
+| 2. Theme | The one question. Your idea mixed with what the app does, and an art style that fits |
+| 3. Foundation | Palette, type, shapes and spacing in light and dark, with the contrast tested |
+| 4. Layout and controls | What people came for at the top, and the right control for each value |
+| 5. One living thing | A picture that shows the app's state before anybody reads a word |
+| 6. Touch and sound | Presses you can see, hear and feel, and a still version for people who turn animations off |
+| 7. Everywhere else | Alerts, questions, empty pages, notifications, widgets and the icon |
+| 8. Check and show | Light, dark, small, large and tablet, the score again, and what still needs a real phone |
 
-It changes how the app looks, not what it does. The plugin is written instructions only. It has no
-scripts, hooks or servers of its own, and it sends nothing anywhere.
+It changes how the app looks, and not what it does. Every stage is its own commit on its own branch, and it leaves a
+`DESIGN.md` in your project.
 
-An app on both platforms gets one direction, with each platform's own controls. Danfe Watch is an
-Android app, and there is no iPhone example here yet. Mac, Watch and TV apps are not covered.
+The plugin is written instructions and a few starter files that get copied into your app. It has no scripts, hooks or
+servers of its own, and it sends nothing anywhere.
+
+No iPhone app has been through a run yet. Mac, Watch and TV apps are not covered.
 
 ## License
 
 [CC BY 4.0](LICENSE), the same as the original. You can use, change and share it, including
-commercially, if you credit Damir Sokolovsky for unslop and Animesh Dali for this version.
-
-What is different from the original:
-
-- Every value and method is now the phone's own: Material 3 on Android, and Apple's
-  [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) on iPhone
-  and iPad.
-- There are guides to seeing an app's screen, using screenshot tests or a simulator.
-- The working rules and the effects library are new.
-- So are the guides to scenes, sound, widgets and store pages.
+commercially, if you credit Damir Sokolovsky for unslop and Animesh Dali for this version. The
+[project page](https://github.com/AnimeshDali/unslop-apps#license) lists what is different from the original, and the
+sources of some of the rules.

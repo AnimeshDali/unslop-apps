@@ -8,7 +8,7 @@
     {
       "name": "unslop-apps",
       "source": "./plugins/unslop-apps",
-      "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated"
+      "description": "Gives an iPhone, iPad or Android app that looks AI-generated a look of its own, in one run"
     }
   ]
 }

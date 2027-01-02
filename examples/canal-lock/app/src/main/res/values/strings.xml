@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App Budget</string>
+
+    <!-- What is left -->
+    <string name="left_today">left today</string>
+    <string name="left_week">left this week</string>
+    <string name="also_week">%1$s left this week</string>
+    <string name="unit_hour">h</string>
+    <string name="unit_minute">min</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours_minutes">%1$d h %2$02d min</string>
+    <string name="measuring">Reading the board</string>
+    <string name="no_reading">No reading yet</string>
+    <string name="off">The gates are open</string>
+    <string name="off_why">The limits are off, so nothing is counted or blocked.</string>
+    <string name="starts_at">Starts at %1$s</string>
+    <string name="starts_at_why">Until then nothing is counted or blocked.</string>
+    <string name="no_limit">No limit</string>
+    <string name="no_limit_why">Set a daily or a weekly limit below.</string>
+    <plurals name="no_record">
+        <item quantity="one">%1$d day this week has no record, so you may have less than this.</item>
+        <item quantity="other">%1$d days this week have no record, so you may have less than this.</item>
+    </plurals>
+
+    <!-- The main button -->
+    <string name="grant_usage">Allow usage access</string>
+    <string name="turn_on">Turn the limits on</string>
+    <string name="lock">Lock these limits</string>
+    <string name="locked_until">Locked until %1$s</string>
+
+    <!-- The question before locking -->
+    <string name="lock_title">Lock for how long?</string>
+    <string name="lock_why">Until it ends you can make the limits stricter, but not looser. Nothing in the app ends it early.</string>
+    <string name="lock_honest">Uninstalling the app or clearing its data still would. Android lets no app stop that.</string>
+    <string name="lock_today">The rest of today</string>
+    <string name="lock_day">24 hours</string>
+    <string name="lock_week">7 days</string>
+    <string name="lock_month">30 days</string>
+    <string name="not_now">Not now</string>
+
+    <!-- The limits -->
+    <string name="limits">Limits</string>
+    <string name="limits_on">Limits on</string>
+    <string name="limits_locked">Locked, so they stay on</string>
+    <string name="daily">Each day</string>
+    <string name="weekly">Each week</string>
+    <string name="starts">From</string>
+    <string name="starts_why">Until %1$s. Outside these hours nothing is counted or blocked.</string>
+    <string name="save">Save</string>
+    <string name="undo">Undo</string>
+
+    <!-- The apps -->
+    <string name="apps">Apps</string>
+    <plurals name="apps_chosen">
+        <item quantity="one">%1$d app is limited</item>
+        <item quantity="other">%1$d apps are limited</item>
+    </plurals>
+
+    <!-- Permissions and the rest -->
+    <string name="this_phone">This phone</string>
+    <string name="usage">Usage access</string>
+    <string name="usage_why">Shows the app which app is on screen. Nothing works without it.</string>
+    <string name="overlay">Draw over other apps</string>
+    <string name="overlay_why">Puts the shut gate over an app whose time is up.</string>
+    <string name="granted">Allowed</string>
+    <string name="grant">Allow</string>
+    <string name="battery">Battery</string>
+    <string name="battery_why">Some phones stop apps that run in the background. If blocking stops working, take this app off the battery saver.</string>
+    <string name="battery_open">Battery settings</string>
+    <string name="sounds">Sounds</string>
+
+    <!-- The notification -->
+    <string name="note_channel_why">Shows how much time is left</string>
+    <string name="note_starting">Starting</string>
+    <string name="note_paused">Limits paused</string>
+    <string name="note_paused_why">Something went wrong. Open the app.</string>
+    <string name="note_access">Usage access needed</string>
+    <string name="note_access_why">Open the app to allow it</string>
+    <string name="note_starts_at">Limits start at %1$s</string>
+    <string name="note_blocking">Blocking now</string>
+    <string name="note_left_today">%1$s left today</string>
+    <plurals name="not_recorded">
+        <item quantity="one">%1$d day not recorded</item>
+        <item quantity="other">%1$d days not recorded</item>
+    </plurals>
+
+    <!-- The blocking screen -->
+    <string name="blocked_title">%1$s is out of time</string>
+    <string name="blocked_today">Today\'s time is used up. It resets tomorrow.</string>
+    <string name="blocked_week">This week\'s time is used up. It resets at the start of the week.</string>
+    <string name="blocked">Out of time</string>
+    <string name="this_app">This app</string>
+    <string name="go_home">Go to the home screen</string>
+</resources>

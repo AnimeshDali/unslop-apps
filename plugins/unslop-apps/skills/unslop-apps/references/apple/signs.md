@@ -93,9 +93,9 @@ says.
 
 - `.repeatForever` on something that is not live → static
 - `.spring(bounce: 0.4)` or `.bouncy` on ordinary UI → `.smooth` or `.snappy`
-- `.scaleEffect` on every press → the system's button styles
+- `.scaleEffect` on every press → the system's button styles, or one press drawn in the theme's medium
 - `.onAppear` flying each card in on its own delay → one short fade, or nothing
-- Two or more things moving at once → one, and the rest still
+- Two or more things moving at once → one, and the rest still. The living thing counts as the one
 - `.symbolEffect` looping on several icons → once, when something happens
 - **[A]** Motion that ignores `accessibilityReduceMotion` → a still version
 

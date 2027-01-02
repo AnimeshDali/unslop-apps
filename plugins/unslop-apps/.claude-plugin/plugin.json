@@ -1,7 +1,7 @@
 {
   "name": "unslop-apps",
-  "version": "1.2.0",
-  "description": "Makes an iPhone, iPad or Android app look designed instead of AI-generated: finds the signs of slop, sets a direction from the product itself, then fixes the screen in nine passes. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
+  "version": "2.0.0",
+  "description": "Takes an iPhone, iPad or Android app that looks AI-generated and gives it a look of its own in one run: a theme mixed from your idea and what the app does, then palette, type, layout, controls, a living picture of the app's state, touch, sound and every other screen. For SwiftUI, UIKit, Jetpack Compose and Android Views.",
   "author": {
     "name": "Animesh Dali",
     "url": "https://github.com/AnimeshDali"
@@ -17,6 +17,7 @@
     "mobile",
     "app-design",
     "ui",
+    "theme",
     "ai-generated",
     "vibecoded",
     "unslop"
