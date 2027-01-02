@@ -104,8 +104,8 @@ class LockScene(private val inks: LockInks) {
             print(canvas, inks.brick, 0.75f)
         }
         canvas.restore()
-        water(canvas, 0f, 44f, TOP, FLOOR + 40f, seconds, 1f)
-        water(canvas, 360f, WIDE, LOW, FLOOR + 40f, seconds, 1f)
+        water(canvas, 0f, 44f, TOP, FLOOR + 10f, seconds, 1f)
+        water(canvas, 360f, WIDE, LOW, FLOOR + 10f, seconds, 1f)
         canvas.restore()
         canvas.drawBitmap(before!!, 0f, 0f, null)
     }
@@ -389,8 +389,11 @@ class LockScene(private val inks: LockInks) {
         block(canvas, inks.ink, 45, 0.4f, x + 126f, y - 56f, x + 134f, y - 56f, x + 134f, y - 39f, x + 126f, y - 39f)
         gouge(x + 125f, y - 52f, x + 135f, y - 52f, 0.9f)
         print(canvas, inks.ochre)
-        for (i in 0 until 7) gouge(x + 56f + (i - 3) * 1.5f, y - 45f, x + 56f + (i - 3) * 5.2f, y - 57f - r(i) * 4f, 2.1f)
-        print(canvas, inks.leaf)
+        // The leaves have dark edges, because the wall behind them is dark and the hills are not.
+        for ((ink, wide) in listOf(inks.ink to 3.6f, inks.leaf to 2.1f)) {
+            for (i in 0 until 7) gouge(x + 56f + (i - 3) * 1.5f, y - 45f, x + 56f + (i - 3) * 5.2f, y - 57f - r(i) * 4f, wide)
+            print(canvas, ink)
+        }
         block(canvas, inks.ochre, 46, 0.4f, x + 44f, y - 46f, x + 68f, y - 46f, x + 66f, y - 39f, x + 46f, y - 39f)
         gouge(x - 22f, y - 26f, x + 2f, y - 20f, 1.7f)
         gouge(x - 1f, y - 26f, x - 1f, y - 4f, 1.6f)

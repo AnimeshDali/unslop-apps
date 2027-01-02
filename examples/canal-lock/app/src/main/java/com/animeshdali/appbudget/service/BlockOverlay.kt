@@ -130,8 +130,12 @@ class BlockOverlay(private val context: Context) {
         // Step 1: The same drawing as on the page, at the moment the time is gone.
         val scene = LockScene(if (atNight) LockInks.night else LockInks.day)
         val pose = LockPose(level = 0f, awake = false, full = null)
-        val wide = context.resources.displayMetrics.widthPixels
-        val sky = dp(72)
+        val screen = context.resources.displayMetrics
+        // At most half the height, so that the button is on the screen of a phone on its side too. Upright,
+        // the sky goes on up until the drawing fills a good half.
+        val tall = minOf(screen.widthPixels * LOCK_TALL / 411f, screen.heightPixels * 0.5f).toInt()
+        val wide = (tall * 411f / LOCK_TALL).toInt()
+        val sky = maxOf(dp(32), (screen.heightPixels * 0.58f).toInt() - tall)
         val lock = LivingView(context) { canvas, width, height, seconds ->
             scene.draw(canvas, width, height, sky.toFloat(), pose, pose.level, seconds)
         }
@@ -185,7 +189,7 @@ class BlockOverlay(private val context: Context) {
         }
         val page = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            addView(lock, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (wide * LOCK_TALL / 411f).toInt() + sky))
+            addView(lock, LinearLayout.LayoutParams(wide, tall + sky).apply { gravity = Gravity.CENTER_HORIZONTAL })
             addView(words)
         }
         val root = ScrollView(context).apply {

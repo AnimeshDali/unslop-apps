@@ -143,6 +143,10 @@ class CanalShots {
     fun `the blocking screen by night`() = drawBlocked("blocked-night")
 
     @Test
+    @Config(qualifiers = "w891dp-h411dp-land-xhdpi")
+    fun `the blocking screen on its side`() = drawBlocked("blocked-side")
+
+    @Test
     @Config(qualifiers = "w320dp-h568dp-xhdpi")
     fun `a small phone`() { use(690); draw("small") }
 
