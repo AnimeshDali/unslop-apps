@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AppBudget" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sky</item>
+    </style>
+    <!-- The sky of the lock, so that the app opens in its own color. -->
+    <color name="sky">#EAD9B2</color>
+    <color name="green">#1F4B3A</color>
+</resources>
