@@ -22,7 +22,7 @@ For iPhone, iPad and Android, in SwiftUI, UIKit, Jetpack Compose and Android Vie
 | ![The first version: grey cards stacked on Material's stock purple theme](plugins/unslop-apps/pictures/before-screen.png) | ![Danfe Watch today: a danphe on a post above the time left, and a large Lock button](plugins/unslop-apps/pictures/after-screen.png) |
 | ![The first blocking screen: plain text and a grey button](plugins/unslop-apps/pictures/before-blocked.png) | ![The blocking screen today: the danphe staring, above the same message](plugins/unslop-apps/pictures/after-blocked.png) |
 
-That took nine releases. The skill now has the same steps in one run.
+That took nine releases. The skill now has their design steps in one run.
 
 | 1. It works | 2. A palette, type and order | 3. One living thing | 4. Buttons worth pressing | 5. Its own theme |
 |---|---|---|---|---|

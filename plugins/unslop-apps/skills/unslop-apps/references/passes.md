@@ -109,8 +109,8 @@ the platform file wins**.
   [making.md](making.md) describes. It ends when the finger lifts.
 - **No action works by gesture only.** What a pinch makes bigger, a button makes bigger too.
 - **One radius for each kind of thing, and few borders.** Small ones look formal and large ones casual, so
-  the theme decides. An inner radius equals the outer one minus
-  the padding between them. Two surfaces that already differ in tone need no line between them.
+  the theme decides. An inner radius equals the outer one minus the padding between them. Two surfaces that
+  already differ in tone need no line between them.
 - **Counts and meta are quiet text**, not glowing pills.
 - **Two or three named shadow levels at most**, or none. Nothing invents its own.
 - **The signature appears where it belongs and nowhere else.**

@@ -22,7 +22,7 @@ For iPhone, iPad and Android, in SwiftUI, UIKit, Jetpack Compose and Android Vie
 | ![The first version: grey cards stacked on Material's stock purple theme](pictures/before-screen.png) | ![Danfe Watch today: a danphe on a post above the time left, and a large Lock button](pictures/after-screen.png) |
 | ![The first blocking screen: plain text and a grey button](pictures/before-blocked.png) | ![The blocking screen today: the danphe staring, above the same message](pictures/after-blocked.png) |
 
-That took nine releases. The skill now has the same steps in one run.
+That took nine releases. The skill now has their design steps in one run.
 [See what each step changed](https://github.com/AnimeshDali/unslop-apps/tree/main/examples/danfe-watch).
 
 **Yours will not look like that one.** The bird belongs to Danfe Watch. The same plain first version, taken through

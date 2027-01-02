@@ -63,6 +63,9 @@ Read `seeing.md` for the platform and get real pictures of every screen, in ever
 Keep them as the "before". Then go through `signs.md`, list each sign with its file and line, run the
 [checklist](#checklist), and write down how many lines pass. That is the score before.
 
+Find out now whether you can build the app and draw its screens here. If you cannot, `seeing.md` has ways around
+it. A run that nobody can look at is a guess, so say so before you start one.
+
 Write down what must stay: what the app stores, counts, decides, asks permission for and shows, and its id.
 
 *Done when* you have the pictures, the signs, the score, and the list of states.
@@ -71,7 +74,8 @@ Write down what must stay: what the app stores, counts, decides, asks permission
 
 Read [theme.md](references/theme.md) and [styles.md](references/styles.md). Show the audit in a few lines, ask for
 something from the user's own life, and offer three themes you worked out from what the app does. Mix their
-answer with a mechanism of your own. This is the only question of the run.
+answer with a mechanism of your own. This is the only question of the run, so put everything else you need a yes
+for in the same message, such as a library for drawing the screens in tests, or a font.
 
 Copy [`DESIGN.md`](assets/DESIGN.md) into the project and fill it in: the theme, the states, the medium, the
 palette in light and dark, the type and the sounds.

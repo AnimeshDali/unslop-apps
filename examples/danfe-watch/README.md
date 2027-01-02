@@ -2,7 +2,8 @@
 
 [Danfe Watch](https://github.com/AnimeshDali/Danfe-Watch) covers the apps you choose when their time
 runs out. It began as App Budget, a working app with no design. Getting from the first picture to the last
-took nine releases. Version 2 of the skill is those steps in one run.
+took nine releases. Version 2 of the skill has their design steps in one run. It adds no features, so the side menu
+and the record of saved time would still be yours to ask for.
 
 | 0.1.0 | 0.3.0 | 0.6.0 | 0.7.0 | 0.9.0 |
 |---|---|---|---|---|
