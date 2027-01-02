@@ -74,6 +74,7 @@ struct Guide: View {
             Button("Hold") {}.buttonStyle(Pressed()).disabled(!on).hoverEffect().sensoryFeedback(.success, trigger: on)
             ContentUnavailableView("No apps yet", systemImage: "square.dashed", description: Text("Choose one to limit"))
             Text("Loading").redacted(reason: .placeholder)
+            Text("30 min").accessibilityRepresentation { Slider(value: $minutes, in: 0...120) }
         }
     }
 

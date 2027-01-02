@@ -1,6 +1,6 @@
 # iPhone and iPad rules for the nine passes
 
-Read this beside the passes in `SKILL.md`. It holds what is particular to iOS and iPadOS, for SwiftUI
+Read this beside [the nine passes](../passes.md). It holds what is particular to iOS and iPadOS, for SwiftUI
 and UIKit. Starting values are in [tokens.md](tokens.md). Sizes are in points.
 
 ## What is different here
@@ -89,7 +89,7 @@ and UIKit. Starting values are in [tokens.md](tokens.md). Sizes are in points.
 ## 7. Details
 
 - **Start from the system's button styles.** `.borderedProminent` for the one main action, `.bordered` or
-  plain for the rest. A custom `ButtonStyle` must show `configuration.isPressed` and the disabled state.
+  plain for the rest. In a full run, the main action may be drawn in the theme's medium. A custom `ButtonStyle` must show `configuration.isPressed` and the disabled state.
 - **Tell actions apart by style, not size** (HIG).
 - **Corners are continuous and concentric.** `.rect(cornerRadius: 16, style: .continuous)`, and
   `ConcentricRectangle` from iOS 26.
@@ -97,7 +97,8 @@ and UIKit. Starting values are in [tokens.md](tokens.md). Sizes are in points.
 - **Use glass sparingly on your own controls**, only on the most important floating ones, and never on
   cards, rows or backgrounds.
 - **Haptics are feedback too.** `.sensoryFeedback` on something that locks, finishes or fails. Not on
-  every tap.
+  every tap. A button the app draws itself may have a light one, as `Pressable` in the
+  [starter files](../making.md) does.
 - **On iPad, a pointer and a keyboard are likely.** Check hover, focus and shortcuts.
 - **The app icon is made in layers with Icon Composer.** Square, with no rounded corners, gloss or shadow
   drawn in, because the system adds them. Check it in light, dark, clear and tinted.
@@ -114,7 +115,8 @@ and UIKit. Starting values are in [tokens.md](tokens.md). Sizes are in points.
 - **Read `accessibilityReduceMotion`** and give the still version. SwiftUI does not stop your own
   animations for you.
 - **Respect `accessibilityReduceTransparency`** wherever you use a material of your own.
-- **`.smooth` or `.snappy`**, not `.bouncy`, on simple UI. Always `.animation(_:value:)` with a value.
+- **`.smooth` or `.snappy`**, not `.bouncy`, on pages, sheets and lists. A spring belongs to the app's own drawn
+  buttons and to the living thing. Always `.animation(_:value:)` with a value.
 - **A changing number uses `.contentTransition(.numericText())`.**
 - **No `.repeatForever` on anything that is not live.**
 - **Zoom and matched transitions** suit a thing that opens into its own detail, and nothing else.

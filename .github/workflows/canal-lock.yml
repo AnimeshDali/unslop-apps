@@ -52,7 +52,7 @@ jobs:
 
       - name: Test it, draw it and build the app
         working-directory: app-under-test
-        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --continue -Proborazzi.test.record=true
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --no-build-cache --continue -Proborazzi.test.record=true
 
       - name: Keep the pictures
         if: always()

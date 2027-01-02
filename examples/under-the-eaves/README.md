@@ -4,6 +4,17 @@
 Android, Windows, Mac and the browser, by Mai Le and Animesh Dali. This skill did not make it. It went the
 other way round: whatever had to be drawn, moved or recorded a second time became a rule in version 1.2.
 
+## The same street
+
+| First | Now |
+|---|---|
+| ![A street in plain gray boxes](pictures/street-before.jpg) | ![The same street in brick, wood and stone, with a shop sign, a stall, a temple and people](pictures/street-after.jpg) |
+
+Nothing moved. The gray street had already settled where everything stands, how high it is and where the camera
+looks, so that only the surface was left to do. **Get the gray version right first**, and then paint it.
+
+![The same street at night, lit from the windows](pictures/street-night.jpg)
+
 ## Three first drafts
 
 | First | Now | The rule |
@@ -36,5 +47,5 @@ The guides that came out of it are [scenes](../../plugins/unslop-apps/skills/uns
 
 ## About the pictures
 
-All six come from the game's own models and letters. They are © Mai Le and Animesh Dali, all rights reserved.
+All of them come from the game's own models and letters. They are © Mai Le and Animesh Dali, all rights reserved.
 **The licence of this repository does not cover them**, so please don't reuse them.

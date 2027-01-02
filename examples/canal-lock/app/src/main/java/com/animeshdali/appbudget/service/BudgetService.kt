@@ -46,7 +46,7 @@ class BudgetService : Service() {
                 // A thrown tick must not kill the service, or the limits quietly stop
                 // applying while the notification still says they are on.
                 overlay.hide()
-                updateNotification("Limits paused", "Something went wrong. Open the app.")
+                updateNotification(getString(R.string.note_paused), getString(R.string.note_paused_why))
             }
             handler.postDelayed(this, TICK_MILLIS)
         }
@@ -57,7 +57,7 @@ class BudgetService : Service() {
         prefs = Prefs(this)
         overlay = BlockOverlay(this)
         createNotificationChannel()
-        startForeground(NOTIFICATION_ID, buildNotification("Starting", ""))
+        startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.note_starting), ""))
         handler.post(tick)
     }
 
@@ -80,7 +80,7 @@ class BudgetService : Service() {
         // sitting there looking as though the limits are on.
         if (!UsageEventReader.hasUsageAccess(this)) {
             overlay.hide()
-            updateNotification("Usage access needed", "Open the app to grant it.")
+            updateNotification(getString(R.string.note_access), getString(R.string.note_access_why))
             return
         }
 
@@ -103,12 +103,12 @@ class BudgetService : Service() {
             val appLabel = labelFor(status.currentPackage)
             val detail = when (status.decision.reason) {
                 BlockReason.WEEKLY_EXHAUSTED ->
-                    "This week's time is used up. It resets at the start of the week."
+                    getString(R.string.blocked_week)
                 BlockReason.DAILY_EXHAUSTED ->
-                    "Today's time is used up. It resets tomorrow."
-                else -> "Out of time."
+                    getString(R.string.blocked_today)
+                else -> getString(R.string.blocked)
             }
-            overlay.show("$appLabel is out of time", detail)
+            overlay.show(getString(R.string.blocked_title, appLabel), detail)
         } else {
             overlay.hide()
         }
@@ -122,9 +122,9 @@ class BudgetService : Service() {
     // status is this tick's measurement.
     // Returns the line.
     private fun summaryLine(status: BudgetStatus): String = when {
-        !status.insideWindow -> "Limits start at ${clock(status.settings.windowStartMinuteOfDay)}"
-        status.decision.shouldBlock -> "Blocking now"
-        else -> "Limits on"
+        !status.insideWindow -> getString(R.string.note_starts_at, clock(status.settings.windowStartMinuteOfDay))
+        status.decision.shouldBlock -> getString(R.string.note_blocking)
+        else -> getString(R.string.limits_on)
     }
 
     // Function that writes the notification's second line.
@@ -133,9 +133,9 @@ class BudgetService : Service() {
     // Returns the line.
     private fun remainingLine(status: BudgetStatus): String {
         val parts = mutableListOf<String>()
-        status.decision.dailyRemainingMillis?.let { parts.add("${duration(it)} left today") }
-        status.decision.weeklyRemainingMillis?.let { parts.add("${duration(it)} left this week") }
-        if (parts.isEmpty()) parts.add("No limit set")
+        status.decision.dailyRemainingMillis?.let { parts.add(getString(R.string.note_left_today, duration(it))) }
+        status.decision.weeklyRemainingMillis?.let { parts.add(getString(R.string.also_week, duration(it))) }
+        if (parts.isEmpty()) parts.add(getString(R.string.no_limit))
         // A day with no record makes the weekly total a floor rather than an exact figure,
         // so say so rather than quietly reporting a number that is too generous.
         if (status.daysWithNoRecord.isNotEmpty()) {
@@ -152,9 +152,9 @@ class BudgetService : Service() {
     private fun duration(millis: Long): String {
         val totalMinutes = TimeUnit.MILLISECONDS.toMinutes(maxOf(0L, millis))
         return if (totalMinutes < 60) {
-            "$totalMinutes min"
+            getString(R.string.minutes, totalMinutes)
         } else {
-            String.format("%d h %02d min", totalMinutes / 60, totalMinutes % 60)
+            getString(R.string.hours_minutes, totalMinutes / 60, totalMinutes % 60)
         }
     }
 
@@ -170,7 +170,7 @@ class BudgetService : Service() {
     // packageName is the app, or null.
     // Returns the app's label, or the package name when it cannot be read.
     private fun labelFor(packageName: String?): String {
-        if (packageName == null) return "This app"
+        if (packageName == null) return getString(R.string.this_app)
         return try {
             val pm = packageManager
             pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
@@ -184,11 +184,11 @@ class BudgetService : Service() {
         val manager = getSystemService(NotificationManager::class.java) ?: return
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "App Budget",
+            getString(R.string.app_name),
             // Low, so the running notification does not make a sound every time it updates.
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = "Shows how much watched-app time is left."
+            description = getString(R.string.note_channel_why)
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)

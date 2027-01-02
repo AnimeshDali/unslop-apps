@@ -1,12 +1,27 @@
 # Danfe Watch, before and after
 
 [Danfe Watch](https://github.com/AnimeshDali/Danfe-Watch) covers the apps you choose when their time
-runs out. It began as App Budget, a working app with no design.
+runs out. It began as App Budget, a working app with no design. Getting from the first picture to the last
+took nine releases. Version 2 of the skill is those steps in one run.
 
-| 0.1.0, before | 0.3.0, after the skill | 0.9.0, today |
+| 0.1.0 | 0.3.0 | 0.6.0 | 0.7.0 | 0.9.0 |
+|---|---|---|---|---|
+| ![Grey cards on stock purple](../../plugins/unslop-apps/pictures/before-screen.png) | ![One palette, a large serif figure and sliders](pictures/skill-screen.png) | ![A rooster standing on the card](pictures/creature-screen.png) | ![Large buttons that look like blocks](pictures/touch-screen.png) | ![The danphe, and the app's new name](../../plugins/unslop-apps/pictures/after-screen.png) |
+| It works, and nobody chose anything | The skill, version 1: palette, type, layout, sliders | One living thing, and its mood is the state of the app | Buttons that can be seen, heard and felt | The bird from home, a menu, and its own name |
+| | Now stages 1, 3 and 4 | Now stage 5 | Now stage 6 | Now stages 2 and 7 |
+
+The theme came last here, and that was the slow way. It was a mix. The danphe was Animesh's idea, and a
+bird that watches you, because that is what the app does, was Claude's. By then a ring of dots and a whole rooster
+had been drawn and given up. So the skill now asks for the theme first.
+
+The screen that covers an app went the same way.
+
+| 0.1.0 | 0.3.0 | 0.9.0 |
 |---|---|---|
-| ![](../../plugins/unslop-apps/pictures/before-screen.png) | ![](pictures/skill-screen.png) | ![](../../plugins/unslop-apps/pictures/after-screen.png) |
 | ![](../../plugins/unslop-apps/pictures/before-blocked.png) | ![](pictures/skill-blocked.png) | ![](../../plugins/unslop-apps/pictures/after-blocked.png) |
+
+[The same first version with another theme](../canal-lock) shows that the bird belongs to this app and not to the
+skill.
 
 ## What the audit found in 0.1.0
 
@@ -34,8 +49,13 @@ runs out. It began as App Budget, a working app with no design.
 
 ## What came after
 
-The skill gave the app a system to build on. The danphe, the slate and orange palette, the large
-buttons, the side menu and the new name were added in later versions, up to 0.9.0.
+| Release | What was added |
+|---|---|
+| 0.4.0 and 0.5.0 | A ring of dots, later dropped. Sliders that snap, with "no limit" at the end. A question before locking |
+| 0.6.0 | A rooster on its own stage, whose mood comes from the time left, on the blocking screen too |
+| 0.7.0 | Ink buttons with a knock, a tick and a vibration |
+| 0.8.0 | A side menu, the danphe, and the new name |
+| 0.9.0 | The time you saved, asked for, drawn as a graph and kept |
 
 ## About the pictures
 

@@ -71,11 +71,25 @@
     <string name="sounds">Sounds</string>
 
     <!-- The notification -->
+    <string name="note_channel_why">Shows how much time is left</string>
+    <string name="note_starting">Starting</string>
+    <string name="note_paused">Limits paused</string>
+    <string name="note_paused_why">Something went wrong. Open the app.</string>
+    <string name="note_access">Usage access needed</string>
+    <string name="note_access_why">Open the app to allow it</string>
+    <string name="note_starts_at">Limits start at %1$s</string>
+    <string name="note_blocking">Blocking now</string>
+    <string name="note_left_today">%1$s left today</string>
     <plurals name="not_recorded">
         <item quantity="one">%1$d day not recorded</item>
         <item quantity="other">%1$d days not recorded</item>
     </plurals>
 
     <!-- The blocking screen -->
+    <string name="blocked_title">%1$s is out of time</string>
+    <string name="blocked_today">Today\'s time is used up. It resets tomorrow.</string>
+    <string name="blocked_week">This week\'s time is used up. It resets at the start of the week.</string>
+    <string name="blocked">Out of time</string>
+    <string name="this_app">This app</string>
     <string name="go_home">Go to the home screen</string>
 </resources>

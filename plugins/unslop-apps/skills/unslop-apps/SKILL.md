@@ -1,6 +1,6 @@
 ---
 name: unslop-apps
-description: Makes an iPhone, iPad or Android app look designed instead of AI-generated. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, in SwiftUI, UIKit, Jetpack Compose or Android Views. Use when the user says a mobile app or screen looks AI-generated, vibecoded, generic, like a template or like every other app, or asks to unslop, polish, restyle, clean up or redesign one. Also use for the usual tells, such as a stock purple or blue theme, gradient cards, everything in identical cards, emoji in labels, plus and minus buttons doing a slider's job, spacing that follows no scale, text that ignores the system font size, or tap targets that are too small. Covers games and illustrated apps, widgets, sound and store pages too. For websites, use a web design skill instead.
+description: Gives an iPhone, iPad or Android app a look of its own in one run. Takes a plain or AI-generated app, asks for or suggests a theme that only this app could have, then carries it through palette, type, layout, controls, a living illustration of the app's state, touch, sound, icon and every other screen, in SwiftUI, UIKit, Jetpack Compose or Android Views. Use when the user wants an app redesigned, restyled, themed, polished, given character or made to stand out, or says it looks AI-generated, vibecoded, generic or like a template. Also use to audit or touch up one screen, and for the usual tells, such as a stock purple theme, everything in identical cards, emoji in labels, buttons doing a slider's job, spacing that follows no scale, or text that ignores the system font size. Covers games, widgets, sound and store pages too. For websites, use a web design skill instead.
 license: CC-BY-4.0
 metadata:
   adapted-from: unslop by Damir Sokolovsky
@@ -9,268 +9,242 @@ metadata:
 
 # Unslop Apps
 
-This is an adaptation for phone and tablet apps of **unslop**, created by Damir Sokolovsky
+This skill takes an app that works and has no look, and gives it one of its own. It finds out what the app is
+really about, settles on a theme with the user, and then makes everything out of that one idea. The app keeps
+doing exactly what it did.
+
+It is an adaptation for phone and tablet apps of **unslop**, created by Damir Sokolovsky
 ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so keep this credit in any copy or
-adaptation. The original works on websites. The direction, the nine passes and their order are his.
-Animesh Dali adapted it for apps. What changed is every value and mechanism, because an app is not a
-web page, plus the working rules and the effects library, which are new.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so keep this credit in any copy or adaptation. The
+original works on websites. The direction, the nine passes and their order are his. Animesh Dali adapted it for
+apps, and added the full run, the themes, the art styles, the living thing and the starter files.
 
-## Pick the platform first
+## Choose how to work
 
-Look at the project, then read the files for its platform. Every pass below has platform rules there,
-and **where the two disagree, the platform file wins**.
+| The user says | The app | Do |
+|---|---|---|
+| "Redesign this", "give it a theme", "make it look designed", or very little | Plain, generated or stock. Many signs of slop | **A full run**, all eight stages |
+| "Polish", "fix this screen", "make it match", "it's a bit off" | Already has a look, with a few things wrong | **A touch-up** of what is wrong |
+| "Check it", "what's wrong with it?" | Any | **An audit**, and no changes |
+
+When in doubt about a plain app, do the full run. Cleaning a plain app up gives a clean plain app, which is not
+what people mean by designed.
+
+## Pick the platform
 
 | The project has | Platform | Read |
 |---|---|---|
-| `.xcodeproj`, `Package.swift`, `.swift` files | iPhone and iPad | [apple/passes.md](references/apple/passes.md), then [signs](references/apple/signs.md), [tokens](references/apple/tokens.md) and [seeing](references/apple/seeing.md) |
-| `build.gradle`, `AndroidManifest.xml`, `.kt` files | Android | [android/passes.md](references/android/passes.md), then [signs](references/android/signs.md), [tokens](references/android/tokens.md) and [seeing](references/android/seeing.md) |
+| `.xcodeproj`, `Package.swift`, `.swift` files | iPhone and iPad | [apple/seeing.md](references/apple/seeing.md), [signs](references/apple/signs.md), [passes](references/apple/passes.md), [tokens](references/apple/tokens.md) |
+| `build.gradle`, `AndroidManifest.xml`, `.kt` files | Android | [android/seeing.md](references/android/seeing.md), [signs](references/android/signs.md), [passes](references/android/passes.md), [tokens](references/android/tokens.md) |
 
-- **An app on both platforms** shares one direction: the same character, palette, signature and
-  words. The controls, navigation, icons and text sizes stay native to each. An iPhone screen with
-  Android's buttons looks as generated as one with none.
-- **Flutter, React Native and Compose Multiplatform** follow the values and platform habits of the
-  phone they run on. The API names in these files will not match, so use the framework's own.
-- **Godot, Unity and other game engines** do the same for their menus and buttons. Sizes, contrast and
-  touch count there too, and the scene itself has its own file below.
-- **Mac, Watch, TV and headset apps are not covered.** Say so if asked, rather than stretching these
-  numbers to fit.
+- **Where a guide says "the direction"**, it means the theme and the rest of `DESIGN.md` in a full run, and the few
+  lines you wrote in a touch-up.
+- **An app on both platforms** shares one theme, medium, palette and set of words. Navigation, icons, pickers and
+  text sizes stay native to each.
+- **Flutter, React Native and Compose Multiplatform** follow the values and habits of the phone they run on. Use
+  the framework's own names for what these files call by Android's or Apple's.
+- **Game engines** do the same for their menus and buttons. The world itself has [scenes.md](references/scenes.md).
+- **Mac, Watch, TV and headset apps are not covered.** Say so if asked.
+
+## The full run
+
+One prompt, one question, and then all the way through. The user answers the theme in stage 2. After that, don't
+stop to ask whether to go on. Make the choice, write it in `DESIGN.md`, and let them change it at the end.
+
+Every stage ends the same way: the app builds and its tests pass, you have looked at a new picture of it, and
+the stage has its own commit on a branch made for this run. Where there is no git, offer to start it, and
+otherwise keep the old files. Never push or publish.
+
+If the run is too long for one session, `DESIGN.md` says which stages are done. Start at the next one.
+
+### 1. See it and audit it
+
+Read `seeing.md` for the platform and get real pictures of every screen, in every state the code can be in.
+Keep them as the "before". Then go through `signs.md`, list each sign with its file and line, run the
+[checklist](#checklist), and write down how many lines pass. That is the score before.
+
+Write down what must stay: what the app stores, counts, decides, asks permission for and shows, and its id.
+
+*Done when* you have the pictures, the signs, the score, and the list of states.
+
+### 2. Agree on a theme
+
+Read [theme.md](references/theme.md) and [styles.md](references/styles.md). Show the audit in a few lines, ask for
+something from the user's own life, and offer three themes you worked out from what the app does. Mix their
+answer with a mechanism of your own. This is the only question of the run.
+
+Copy [`DESIGN.md`](assets/DESIGN.md) into the project and fill it in: the theme, the states, the medium, the
+palette in light and dark, the type and the sounds.
+
+*Done when* the theme passes its tests and could not be moved to another app.
+
+### 3. Lay the foundation
+
+Put the palette, the type, the shapes and the spacing steps into the platform's own theme, in light and dark,
+and the strings where a translator can reach them. Do passes 1 to 5 of [passes.md](references/passes.md). Write a
+test for the contrast of every pair of text and surface.
+
+*Done when* no screen holds a literal color, size or string, and the app already looks calm and whole.
+
+### 4. Arrange it, and make the controls
+
+Passes 6 and 7, with [making.md](references/making.md). What the user came for goes to the top, then the one main
+action, then what is set once. Give every value the control that suits it, and draw the main button and the
+slider in the medium.
+
+*Done when* the page works without any picture on it, on a small phone and at the largest text size.
+
+### 5. Bring one thing to life
+
+Read [living.md](references/living.md). Draw the theme's one thing in every state the app can be in, on its own
+stage, from the app's own data. If the theme is only a material, do pass 8 and go on.
+
+*Done when* somebody can tell the states apart without reading, and the still versions are as good.
+
+### 6. Make it answer
+
+Pass 9, with [making.md](references/making.md) and the starter files: presses that can be seen, heard and felt, sounds
+of the theme's material with a switch to turn them off, one entrance, and a still version for people who have
+turned animations off.
+
+*Done when* every control answers a finger at once, and nothing moves without a reason.
+
+### 7. Carry it everywhere
+
+Go through every other place the user meets the app, and give it the same paper, type and words.
+
+- The screen that blocks, warns or finishes. It is often the one they see most, so the thing is at its strongest
+  there
+- Settings, pickers, questions, empty pages, errors, the first run
+- Notifications and their icon, the widget ([widgets.md](references/widgets.md)), the launch screen
+- The app icon, made from one part of the theme
+- The store pictures, if the user wants them ([store.md](references/store.md))
+
+*Done when* there is no screen left that could belong to the old app.
+
+### 8. Check it and show it
+
+Look at every screen and state again: light and dark, the largest text, a small phone, a large one, on its side, a
+tablet if it runs on one, and with animations off. Run the checklist. Anything that fails gets fixed now.
+
+Then hand it over in this order.
+
+1. Before and after, side by side, in pictures.
+2. The theme in one sentence, and what each state shows.
+3. The score before and after.
+4. What was not checked: smoothness, sound, vibration and battery need a real phone and a person.
+5. Faults in behaviour that you found and left alone, and ideas for later, a better name among them.
+6. Two or three words they can use to change it, from the table below.
+
+## Changing it afterwards
+
+People say a word, not a value. Turn it into one or two changes, and leave the rest.
+
+| They say | Change |
+|---|---|
+| Quieter, calmer | Fewer inks on the page, less idle movement, lower sounds. The theme stays |
+| Bolder, more | The living thing larger, its range of movement wider, more contrast between the inks |
+| Denser, roomier | One step down or up the spacing scale, everywhere at once |
+| Warmer, older, more playful | The inks, the corner or the edge, which are all in `DESIGN.md` |
+| I don't like it | Two or three new themes, drawn side by side. Don't polish one that was turned down. Keep the old ones, because people go back to them |
+
+## The touch-up
+
+1. **See and audit**, as in stage 1.
+2. **Write the direction** in a few lines: what the app is for, its character in two or three concrete words, the
+   world it belongs to, one or two moments that get rich detail, one signature detail, and at most one effect
+   from [effects.md](references/effects.md). `Clean`, `modern`, `sleek`, `minimal` and `premium` are not
+   characters, because they describe every template.
+3. **Show both and wait**, unless the user has said to get on with it.
+4. **Fix only what the audit found**, in the order of [passes.md](references/passes.md). Keep the palette, the type
+   and the layout that are there.
+5. **Check it** as in stage 8, and give both scores.
+
+If nothing is wrong, say so, suggest two or three refinements with exact values, and stop. A real brand stays. A
+violet-to-blue gradient and a sparkle are slop even inside a logo, so they are not a brand unless the user says so.
+
+## What a run may change
+
+| It may | It may not |
+|---|---|
+| Change how anything looks, moves and sounds | Change what the app decides, counts, stores or sends |
+| Swap a control for one that sets the same value better | Add, remove or rename a setting that is stored |
+| Move things, group them, and reword them | Drop a warning, a limit, a permission or an explanation |
+| Add a switch for sounds, and a question before something final | Add a feature. Suggest it at the end |
+| Draw a new icon | Change the app's name, its id or its version |
+
+- **Guards, checks and tests stay**, even when the code would be shorter without them.
+- **A fault in behaviour goes in the report**, and is fixed separately if the user says so.
+
+## Working rules
+
+- **One kind of change at a time.** Look and logic never share a commit.
+- **Diagnose first, and leave working parts alone.** A note about one thing is not permission to change three.
+- **The user's feedback covers more than the spot it points at.** Look for the same fault on every other screen.
+- **Never invent a number, a source or a result.** Sample data belongs in tests and previews, and is called that
+  wherever somebody can see it. A figure about health, money or science needs its source.
+- **Use known libraries by name** instead of writing your own, and ask before adding one. Check the licence of
+  every font, icon, image, sound and model, and write it in `DESIGN.md`.
+- **Take a reference's qualities, not its content.** Its contrast or its spacing, never its artwork or code.
+- **Ask for a photo of anything real** before drawing it, and let somebody from the place have the last word.
+- **Say what each drawing is for in its code.** At the top of the file, what goes in and what comes out. Then the
+  steps, in plain words, so that the user can change it without you.
+- **Say how you looked.** A picture you drew from the code, a simulator and a phone are three different things.
 
 ## Read more when the app has it
 
 | The app has | Read |
 |---|---|
-| A game world, an illustration, a 3D object, a place to walk through | [scenes.md](references/scenes.md) |
-| Anything that moves, beyond feedback | [effects.md](references/effects.md) |
-| Music, voices, places or clicks that can be heard | [sound.md](references/sound.md) |
+| A game world, a 3D object, a place to walk through | [scenes.md](references/scenes.md) |
+| Movement beyond feedback and the living thing | [effects.md](references/effects.md) |
+| Music, voices, or places that can be heard | [sound.md](references/sound.md) |
 | A widget, a floating window or a Live Activity | [widgets.md](references/widgets.md) |
 | Store pictures, an icon or a trailer to make | [store.md](references/store.md) |
 
-## Run it
-
-1. **See the screen.** Follow the platform's `seeing.md` and get an actual image if you can.
-   Reasoning from source alone is the last resort. When you do it, say so in the report rather than
-   implying you looked.
-2. **Audit.** Go through the platform's `signs.md`, and the signs in each file you picked from the table
-   above. List every sign you find, one line each, with the file and the line it lives on. Then run the
-   checklist at the end of this file and the one in `passes.md`, and write down how many lines pass. That
-   is the score before.
-3. **Decide how much to change.**
-   - **Heavy slop**, many signs across color, type, icons and copy. Run the full process.
-   - **Light slop**, a screen that is mostly designed with a few signs left. Fix only what the audit
-     found, and keep the palette, type and layout. Bigger ideas go in the report as suggestions.
-   - **No slop.** Say so plainly, suggest two or three refinements with exact values, and stop. Never
-     change a good screen to make it different.
-4. **Set the direction and stop.** Write the direction lines below, show the audit and the direction,
-   and wait. Changing the direction later means redoing every pass. Skip the wait only when the user
-   has said to just get on with it. Where one decision shapes everything after it, like the palette
-   or the navigation, show two or three options with what each costs, unless the user asked you to
-   choose.
-5. **Fix in nine passes, in order.** Finish a pass across the whole screen before starting the next.
-   Spacing comes first because everything reads differently once the rhythm is right. Copy comes
-   before type and layout because the length of a label decides its size and where it sits. Visuals
-   and motion come last because they should fit a screen that already works without them. On an app
-   with several screens, take the main one through all nine first and get it approved.
-6. **Check it.** Look at the screen again and run both checklists. Check light and dark, the largest
-   system text size, a small phone, a large one, landscape, and a tablet if the app runs on one. Run
-   it once with animations turned off. Give the score again, beside the one from before.
-
-## Working rules
-
-- **The look changes, the logic does not.** A fault in behaviour goes in the report.
-- **Diagnose first.** Fix what the audit found and the user agreed to. Leave working parts alone.
-- **One kind of change at a time.** One pass, one commit, so any pass can be undone by itself.
-- **Never invent a number, a source or a result.** Sample data belongs in tests and previews. Where a
-  picture made from it is shown to anyone, say that it is sample data.
-- **Use known libraries by name** instead of writing your own, and check each licence. Credit every
-  font, icon, image and model.
-- **Take a reference's qualities, not its content.** If the user gives one, name what you are taking,
-  like its contrast or its spacing. Never copy its branding, artwork or code.
-- **A design that was turned down gets new options**, drawn and side by side, not another round of polish
-  on the same one. Keep the earlier ones, because people go back to them.
-- **Ask for a photo of anything real** before drawing it: a building, a dish, a dress, an instrument.
-  Memory gives the average of every country. Somebody from the place has the last word.
-- **The user's feedback covers more than the spot it points at.** Look for the same fault on every other
-  screen, and name what you find.
-- **Say what you could not check.** A rendered picture says nothing about smoothness, sound,
-  vibration or battery. Those need a real phone.
-
-## Direction
-
-Before touching anything, write these lines, derived from what the app does and who it is for. Never
-from what is trending.
-
-- **Product.** What it does and for whom, in one plain sentence.
-- **Character.** Two or three concrete words, like `calm, exact, a little warm`. Clean, modern, sleek,
-  minimal and premium are not allowed, because they describe every template.
-- **World.** The place or material the product belongs to. This sets the tint of the neutrals, the
-  accent and any imagery.
-- **Moments.** One or two places where the screen gets rich color, material and detail, chosen from
-  what the product already shows.
-- **Signature.** One small detail only this product would have, used consistently. One, not five.
-- **Effect.** One from [references/effects.md](references/effects.md) that suits this product, where it
-  goes and why, or none and why not.
-- **System look.** How far the app follows the phone's own look and where it leaves it, and why. The
-  platform file says what is at stake.
-
-If the app already has a real brand, keep it and build around it. A violet-to-blue gradient and a
-sparkle are slop even inside a logo, so they do not count as brand unless the user says they do.
-
-## 1. Spacing
-
-- **Everything sits on a grid of 4.** Margins, paddings, gaps and fixed heights are multiples of 4. An
-  odd value that exactly centers something stays.
-- **Same thing, same size.** All rows in a list share one height and one gap. All cards in a column
-  share one padding. Set the gap once on the parent, not between each pair.
-- **Space shows grouping.** Space inside a group is smaller than space between groups. A section label
-  sits closer to its own items than to the section above it, for example 24 above and 8 below.
-- **Remove one-off values** that break the rhythm, like a lone 6, 10 or 13.
-- **Count the distinct values after the pass.** More than about six on one screen means no rhythm was
-  chosen. This is the fastest objective check in the whole skill.
-- **Tap targets have a floor**, given in the platform file. It wins over any direction.
-
-## 2. Color
-
-- **Never ship the untouched stock theme** by accident. It is the loudest sign that nobody chose
-  anything.
-- **Use named roles, defined once, for light and dark.** A literal color inside a screen will not
-  follow the theme and will be wrong in one of the two.
-- **One accent, used rarely.** It marks the main action, the selection, or the one number that
-  matters. If almost everything is tinted, nothing is.
-- **Keep the palette small.** One neutral ramp, one accent in a few shades, and semantic colors.
-  Roughly 60% surface, 30% raised surface and text, 10% accent is a good starting balance.
-- **Tint custom surfaces toward the world**, very slightly, rather than using pure black or white.
-- **Never show a state by color alone.** Pair it with a word, an icon or a shape.
-- **Contrast is a floor.** Small text reaches 4.5:1 against the surface it actually sits on. Measure
-  the pair you ship.
-- **Semantic colors only carry meaning**, toned down to sit inside the palette.
-- **Remove** hue gradients on surfaces, gradient text, colored glows, colored shadows and radial washes
-  behind content. A small tone shift inside one color is allowed.
-- **Match the other surfaces.** The notification, widget, overlay and app icon are part of the same
-  product.
-
-## 3. Icons
-
-- **Every emoji used as an icon or as decoration becomes a real icon** from one set. The platform's own
-  set is the default.
-- **One size in one kind of place**, in the color of its text role, never its own color.
-- **The icon box is the same width in every row**, with a fixed gap, so labels align down one column.
-- **An icon-only control has a spoken label.** A decorative icon is hidden from the screen reader, or
-  it says everything twice.
-- **Drop icons that add nothing**, like one in every card title. No sparkle for anything to do with AI.
-
-## 4. Copy
-
-- **No exclamation marks**, and no greeting titles like `Welcome back! 👋`. The title names the screen
-  or the period.
-- **Sentence case**, unless the platform's habit for that element is different. Never all capitals.
-- **Short labels.** `Search`, not `Search anything…`. A button says what it does.
-- **Take out words the design already says**, like `Tap to start` under the only thing there is to tap.
-  Keep the spoken label.
-- **No trailing periods** on titles, labels, buttons and captions.
-- **No hype words**: supercharge, seamless, unlock, magic, revolutionize, and no `AI-powered` on
-  everything.
-- **A change says what it compares to**, like `+12% vs last month`.
-- **Real plurals**, never `1 day(s)`, and every string where a translator can reach it.
-- **Empty states say what to do**, not `No data`.
-- **Notifications and errors get the same care.** They are read more often than the screen.
-
-## 5. Type
-
-- **Use the platform's text styles.** Pick a handful and stay with them. They follow the text size the
-  user chose, and a hardcoded size does not.
-- **Try color and one weight step before a bigger size.** No 700 to 900 headings by default, and no
-  thin weights on small text.
-- **A display face is for a few large words or figures.** Everything else stays in one readable face.
-- **Figures that change or sit in columns are tabular**, right-aligned in a column, and in one format.
-- **No negative letter spacing on small text, and no italic for emphasis.**
-- **Check the largest text size** before calling the pass done. Look for clipping, truncation and
-  buttons that wrap badly.
-
-## 6. Layout
-
-- **Keep the sections and their order**, unless the audit found the order itself at fault.
-- **Put what the user came for at the top.** Anything set once sits below everything checked daily.
-- **Not everything is a card.** Group related rows under a quiet label on the plain background, and
-  keep cards for the one or two things that really are separate objects.
-- **One primary action per screen**, and at most one secondary beside it.
-- **What two screens share stays in the same spot on both**, such as a title or a main button.
-- **Use the platform's own structure** for navigation, lists, sheets and safe areas. It brings
-  behaviour that a hand-built copy will miss.
-- **Adapt by the platform's size classes**, not by a guessed width.
-
-## 7. Details
-
-- **Pick the control that matches the data.** A range is a slider, an on-or-off is a switch, a time is
-  a time picker. Buttons that add and subtract are almost never the answer for a wide range.
-- **Design every state**: default, pressed, focused, selected, disabled, loading and error, and hover
-  where a pointer is likely. Never remove the focus indicator.
-- **A disabled control says why**, right beside it.
-- **Keep press feedback.** Never strip it, and never replace it with a bounce. It ends when the finger
-  lifts.
-- **No action works by gesture only.** What a pinch makes bigger, a button makes bigger too.
-- **One radius for each kind of thing, and few borders.** An inner radius equals the outer one minus
-  the padding between them. Two surfaces that already differ in tone need no line between them.
-- **Counts and meta are quiet text**, not glowing pills.
-- **The signature appears where it belongs and nowhere else.**
-
-## 8. Visuals
-
-- **App screens almost never need generated images.** Their moments come from the product: figures set
-  beautifully, a chart drawn with care, a status that feels alive.
-- **Decorative filler goes.** Glossy blobs, orbs, nebulas, floating cubes and stock robots say nothing
-  about the product.
-- **A physical thing the product deals with is usually better built in code** than generated.
-- **Vectors over bitmaps** for anything flat.
-- **The blocking, locking or alert surface is a screen too.** It is often the one the user sees most.
-
-## 9. Motion
-
-- **At most one moving moment per screen**, the effect chosen in the direction. Any other motion is
-  feedback. A screen without one is fine.
-- **Remove motion that loops for no reason**: pulsing things that are not live, shimmer on headings,
-  breathing glows, floating elements.
-- **Keep motion that explains something.** A press is a small state change, a sheet rises from where it
-  opens, a changed number counts.
-- **Short for feedback, a little longer for things that enter.** At most one entrance on load. Nobody
-  waits for an animation before they can act.
-- **Nothing jumps or stutters on the slowest phone you support.** Give a heavy effect a lighter version.
-- **Look at it as a sheet of frames**, not as one picture. `effects.md` says how.
-- **Respect the system's reduced-motion setting**, and check that your own code really does.
-
 ## Checklist
 
-Run this with the screen in front of you, together with the one in the platform's `passes.md`.
+Run this with the pictures in front of you, together with the one in the platform's `passes.md`.
 
-- [ ] The palette was chosen, is defined once for light and dark, and no screen holds a literal color
-- [ ] The accent marks one or two things
-- [ ] Six or fewer distinct spacing values, all multiples of 4
+**Its own look**
+
+- [ ] The theme comes from what the app does, and swapping the app's name for another would make it look wrong
+- [ ] One medium: the drawing, the buttons, the slider and the icon could have come from the same hand
+- [ ] Each state can be told from the others without reading and without color
+- [ ] It does not look like an example from this skill, or like the last app you made
+- [ ] Notifications, widgets, overlays, questions and the icon belong to it too
+
+**Works for everybody**
+
+- [ ] The palette is defined once for light and dark, and no screen holds a literal color
 - [ ] Every small text and surface pair reaches 4.5:1, measured
-- [ ] No state is shown by color alone, and the focus indicator is still there
+- [ ] No state is shown by color alone, and the focus can be seen
+- [ ] Every text size follows the system setting, and nothing clips at the largest one
+- [ ] Nothing stays highlighted after a touch, and no action works by gesture only
+- [ ] What the picture shows is also in words
+- [ ] At most one moving moment, with a still version when motion is reduced
+- [ ] Sounds are silent when the phone is, and can be switched off
+
+**In order**
+
+- [ ] What the user came for is at the top, with one primary action
+- [ ] Six or fewer distinct spacing values, all multiples of 4
+- [ ] The accent marks one or two things, and not everything is a card
 - [ ] No emoji in any label, and every icon comes from one set
 - [ ] No trailing periods on labels, no exclamation marks, real plurals
-- [ ] Every text size follows the system setting, and nothing clips at the largest one
 - [ ] Figures that change or line up are tabular
-- [ ] What the user came for is at the top, and not everything is a card
-- [ ] One primary action
-- [ ] Nothing stays highlighted after a touch, and no action works by gesture only
 - [ ] Each control suits its data, and a disabled one says why
-- [ ] At most one moving moment, with a still version when motion is reduced
-- [ ] Notifications, widgets, overlays and the icon share the palette and type
-- [ ] Every font, icon and image has a licence that allows it, and its credit
-- [ ] Template check. Swap the product name for another product's. Would the screen still fit? If yes,
-      push the direction harder
+- [ ] Every font, icon, image and sound has a licence that allows it, and its credit
+- [ ] The app's tests still pass, and it stores and decides what it did before
 
 ## Do not
 
+- Do not give an app the danphe, the canal lock or anything else from this skill's pictures. They show what a run
+  can reach, and they belong to those apps.
+- Do not copy a living artist, a studio or another app.
 - Do not carry web values over. An app's margins, icons and text sizes come from its platform.
 - Do not put one platform's controls on the other.
-- Do not break a tap target or a contrast floor for the sake of a direction.
-- Do not claim you looked at the screen when you read the source. Say which it was.
-- Do not say a sound is good. You measured it, and somebody else has to listen.
-- Do not add a hero image to an app screen. That idea is for landing pages.
-- Do not change behaviour during a design pass. If a pass needs a logic change, name it in the report
-  and do it separately.
+- Do not break a tap target or a contrast floor for the sake of a theme.
+- Do not claim you looked at the screen when you read the source, or that a sound is good when you measured it.
 
 ---
 

@@ -1,6 +1,6 @@
 # Android rules for the nine passes
 
-Read this beside the passes in `SKILL.md`. It holds what is particular to Android, for Jetpack
+Read this beside [the nine passes](../passes.md). It holds what is particular to Android, for Jetpack
 Compose and for XML Views. Starting values are in [tokens.md](tokens.md).
 
 ## What is different here
@@ -59,7 +59,8 @@ Compose and for XML Views. Starting values are in [tokens.md](tokens.md).
 
 - **Define a `Typography` and use its roles.** A screen inventing its own `fontSize` on every `Text`
   has no system.
-- **Weights 400 and 500**, 600 at most for rare emphasis.
+- **Weights 400 and 500**, 600 at most for rare emphasis. The theme's display face may be bolder, in the
+  large figure and the headings only.
 - **Text meant for reading is 16sp**, `bodyLarge`, with a line height near 1.5. On a tablet, cap its
   width so that a line stays under about 75 characters.
 - **Font files go in `res/font/`** and into one `FontFamily` applied through the `Typography`.
@@ -80,7 +81,8 @@ Compose and for XML Views. Starting values are in [tokens.md](tokens.md).
 
 - **Define a `Shapes`** and use its steps. Controls 8 to 12dp, cards 12 to 16dp, sheets 16 to 28dp. Not
   everything is a pill.
-- **The ripple stays.** A custom `indication` is fine. None at all is not.
+- **The ripple stays**, unless the control draws its own press, as `Pressable` in the
+  [starter files](../making.md) does. A custom `indication` is fine. None at all is not.
 - **People using a keyboard, a D-pad or Switch Access** have only the focus indicator to follow.
 - **The adaptive launcher icon respects its safe zone.** The foreground is 108dp with only the middle
   66dp guaranteed visible, because the launcher masks and animates the rest.
@@ -94,7 +96,8 @@ Compose and for XML Views. Starting values are in [tokens.md](tokens.md).
 
 - **Animate opacity and transform**, never width, height, padding or large blurs. Prefer
   `animateFloatAsState` and `AnimatedVisibility` over `animateContentSize` on a large subtree.
-- **One ease-out curve**, and no bouncy springs on simple UI.
+- **One ease-out curve** for pages, sheets and lists. A spring belongs to the app's own drawn buttons and to the
+  living thing, and only where the theme's material would give.
 - **Compose's own animations follow the system setting.** A frame loop you write yourself does not, so
   check `ValueAnimator.areAnimatorsEnabled()`.
 

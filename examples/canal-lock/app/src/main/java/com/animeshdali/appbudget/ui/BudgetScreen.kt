@@ -380,7 +380,7 @@ private fun Figure(millis: Long) {
 
 // A section: a painted label with one long cut above it, and what belongs to it close below.
 @Composable
-private fun Part(title: String? = null, top: androidx.compose.ui.unit.Dp = 40.dp, content: @Composable () -> Unit) {
+private fun Part(title: String? = null, top: androidx.compose.ui.unit.Dp = 32.dp, content: @Composable () -> Unit) {
     Column(Modifier.widthIn(max = WIDEST).fillMaxWidth().padding(start = EDGE, end = EDGE, top = top)) {
         if (title != null) {
             val ink = MaterialTheme.colorScheme.outlineVariant

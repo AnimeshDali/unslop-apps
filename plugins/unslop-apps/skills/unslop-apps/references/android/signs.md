@@ -39,7 +39,7 @@ the direction says.
 - `fontSize = 14.sp` written on a `Text` → a role from the `Typography`
 - Three of Material's fifteen type roles used across a whole app → a chosen handful with real hierarchy
 - `fontWeight = FontWeight.Bold` as the only hierarchy → size and color first, weight 400 and 500
-- Weights 700 to 900 on headings → 500, and a larger size
+- Weights 700 to 900 on headings → 500, and a larger size, unless it is the theme's display face
 - `FontFamily` named on individual `Text` calls → one family in the `Typography`
 - A size in `dp`, or a padding in `sp` → `sp` for text only, `dp` for everything else
 - Figures in a column aligned left → right-aligned, with tabular figures
@@ -81,7 +81,7 @@ the direction says.
 - A `Column` with `verticalScroll` holding a long list → a `LazyColumn`
 - A `Text` at the top of a column standing in for a title bar → a `Scaffold` with a top app bar
 - A disabled control with no reason given → say why beside it
-- The ripple removed, or replaced with a scale bounce → keep the press feedback
+- The ripple removed, or replaced with a scale bounce → keep the press feedback, or draw a press that can be seen, heard and felt
 - Configuration above the state the user opened the app to check → state first
 - A dp breakpoint guessed for tablets → window size classes
 - Content under the status bar or the gesture bar → `enableEdgeToEdge()` and the `Scaffold` insets
@@ -112,9 +112,9 @@ the direction says.
 
 ## Motion
 
-- Two or more things moving at once → one, and the rest still
+- Two or more things moving at once → one, and the rest still. The living thing counts as the one
 - Pulsing or breathing on something that is not live → static
-- Bouncy springs on simple UI → one ease-out curve
+- Bouncy springs on pages, sheets and lists → one ease-out curve
 - `animateContentSize()` on a large subtree → animate opacity and transform instead
 - Animating width, height or padding → transform and opacity
 - Every card entering from a different direction → one short fade and rise with a small stagger
